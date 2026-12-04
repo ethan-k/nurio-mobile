@@ -25,6 +25,7 @@
 		974B3434305DC85141E1337B /* NurioLiveActivityBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8413F722D55177C912990053 /* NurioLiveActivityBundle.swift */; };
 		A00000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* AppDelegate.swift */; };
 		A00000000000000000000002 /* SceneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000032 /* SceneController.swift */; };
+		A000000000000000000000D1 /* NurioTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D2 /* NurioTabBarController.swift */; };
 		A00000000000000000000003 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000033 /* AppEnvironment.swift */; };
 		A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000034 /* AppRouteCoordinator.swift */; };
 		A00000000000000000000005 /* CustomerScopePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000035 /* CustomerScopePolicy.swift */; };
@@ -119,6 +120,7 @@
 		A00000000000000000000030 /* Nurio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nurio.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000031 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A00000000000000000000032 /* SceneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneController.swift; sourceTree = "<group>"; };
+		A000000000000000000000D2 /* NurioTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioTabBarController.swift; sourceTree = "<group>"; };
 		A00000000000000000000033 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		A00000000000000000000034 /* AppRouteCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouteCoordinator.swift; sourceTree = "<group>"; };
 		A00000000000000000000035 /* CustomerScopePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerScopePolicy.swift; sourceTree = "<group>"; };
@@ -268,6 +270,7 @@
 				A00000000000000000000031 /* AppDelegate.swift */,
 				F50000000000000000000031 /* NativeImageCache.swift */,
 				A00000000000000000000032 /* SceneController.swift */,
+				A000000000000000000000D2 /* NurioTabBarController.swift */,
 				F90000000000000000000031 /* MicrophoneCapturePolicy.swift */,
 				A0000000000000000000003E /* Info.plist */,
 				F90000000000000000000041 /* InfoPlist.strings */,
@@ -569,6 +572,7 @@
 				A00000000000000000000001 /* AppDelegate.swift in Sources */,
 				F50000000000000000000001 /* NativeImageCache.swift in Sources */,
 				A00000000000000000000002 /* SceneController.swift in Sources */,
+				A000000000000000000000D1 /* NurioTabBarController.swift in Sources */,
 				F20000000000000000000002 /* SceneStartupCoordinator.swift in Sources */,
 				A00000000000000000000003 /* AppEnvironment.swift in Sources */,
 				A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */,

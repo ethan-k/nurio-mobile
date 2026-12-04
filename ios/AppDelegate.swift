@@ -45,7 +45,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     private func configureAppearance() {
         UINavigationBar.appearance().scrollEdgeAppearance = .init()
         UINavigationBar.appearance().compactScrollEdgeAppearance = .init()
-        UITabBar.appearance().scrollEdgeAppearance = .init()
+        if #unavailable(iOS 26.0) {
+            UITabBar.appearance().scrollEdgeAppearance = .init()
+        }
     }
 
     private func configureFirebase(_ application: UIApplication) {
@@ -71,6 +73,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     static func makeWebView(configuration: WKWebViewConfiguration) -> WKWebView {
         configuration.setURLSchemeHandler(NativeImageSchemeHandler(), forURLScheme: NativeImageURL.scheme)
         CameraCaptureRecoveryMessageHandler.install(in: configuration.userContentController)
+        configuration.userContentController.addUserScript(WKUserScript(
+            source: Self.hideWebTabBarScript,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
         // Without this the iPhone ignores `playsinline` and opens the QR scanner's camera feed in the fullscreen player.
         configuration.allowsInlineMediaPlayback = true
         let webView = WKWebView(frame: .zero, configuration: configuration)
@@ -79,6 +86,31 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 #endif
         return webView
     }
+
+    private static let hideWebTabBarScript = """
+        (() => {
+            const style = document.createElement("style");
+            style.textContent = `
+                nav[data-member-navigation="mobile"] { display: none !important; }
+                @media (max-width: 1023px) {
+                    body:has(nav.nurio-mobile-tab-bar[data-member-navigation="mobile"]) {
+                        padding-bottom: 0 !important;
+                    }
+                }
+            `;
+
+            if (document.documentElement) {
+                document.documentElement.append(style);
+            } else {
+                const observer = new MutationObserver(() => {
+                    if (!document.documentElement) return;
+                    observer.disconnect();
+                    document.documentElement.append(style);
+                });
+                observer.observe(document, { childList: true });
+            }
+        })();
+        """
 
     private func configureHotwire() {
         Hotwire.loadPathConfiguration(from: [
@@ -162,7 +194,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         Task { @MainActor in
             // A chat push for the room already on screen would only repeat what
             // the live page just rendered, so it is dropped silently.
-            let visibleURL = (AppRouteCoordinator.shared.navigationHandler as? Navigator)?.activeWebView.url
+            let visibleURL = AppRouteCoordinator.shared.activeNavigator?.activeWebView.url
             if PushNotificationRoute.isShowing(
                 notification.request.content.userInfo,
                 visibleURL: visibleURL,

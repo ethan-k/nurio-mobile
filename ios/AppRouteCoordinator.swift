@@ -13,6 +13,10 @@ final class AppRouteCoordinator {
 
     weak var navigationHandler: NavigationHandler?
 
+    var activeNavigator: Navigator? {
+        (navigationHandler as? NurioTabBarController)?.activeNavigator ?? (navigationHandler as? Navigator)
+    }
+
     private init() {}
 
     func handleIncoming(_ url: URL) {
@@ -61,7 +65,7 @@ final class AppRouteCoordinator {
             authLogger.error("AppRouteCoordinator missing navigation handler")
             return
         }
-        if let navigator = navigationHandler as? Navigator {
+        if let navigator = activeNavigator {
             PaymentGatewayPresentation.shared.routeAppReturn(url, navigator: navigator)
         } else {
             navigationHandler.route(url)

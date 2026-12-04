@@ -13,27 +13,17 @@ final class SceneController: UIResponder {
 
     private var didEnterBackground = false
 
-    private lazy var navigator: Navigator = {
-        let navigator = Navigator(
-            configuration: .init(
-                name: "Nurio",
-                startLocation: AppEnvironment.coldStartURL
-            ),
-            delegate: self
-        )
-        navigator.webkitUIDelegate = MicrophoneCaptureWKUIController(
-            delegate: navigator,
-            trustedBaseURL: AppEnvironment.baseURL,
-            microphonePermission: Self.currentMicrophonePermission,
-            showMicrophoneSettingsRecovery: { [weak self] in
-                self?.presentCaptureSettingsRecovery(for: "microphone")
-            },
-            showCameraSettingsRecovery: { [weak self] in
-                self?.presentCaptureSettingsRecovery(for: "camera")
-            }
-        )
-        return navigator
-    }()
+    private lazy var tabController = NurioTabBarController(
+        navigatorDelegate: self,
+        navigationControllerDelegate: self,
+        microphonePermission: Self.currentMicrophonePermission,
+        showMicrophoneSettingsRecovery: { [weak self] in
+            self?.presentCaptureSettingsRecovery(for: "microphone")
+        },
+        showCameraSettingsRecovery: { [weak self] in
+            self?.presentCaptureSettingsRecovery(for: "camera")
+        }
+    )
 
     private let captureSettingsRecoveryState = MicrophoneSettingsRecoveryState()
 
@@ -42,7 +32,7 @@ final class SceneController: UIResponder {
         startNavigator: { [weak self] in
             guard let self else { return }
 
-            AppRouteCoordinator.shared.navigationHandler = self.navigator
+            AppRouteCoordinator.shared.navigationHandler = self.tabController
 
             if let anchorWindow = self.window {
                 OAuthSessionCoordinator.shared.presentationAnchorProvider = { [weak anchorWindow] in
@@ -50,7 +40,7 @@ final class SceneController: UIResponder {
                 }
             }
 
-            self.navigator.start()
+            self.tabController.start()
         },
         route: { url in
             AppRouteCoordinator.shared.handleIncoming(url)
@@ -82,7 +72,7 @@ final class SceneController: UIResponder {
                 return
             }
 
-            let presenter = self.navigator.activeNavigationController
+            let presenter = self.tabController.activeNavigator.activeNavigationController
             guard presenter.viewIfLoaded?.window != nil,
                   presenter.presentedViewController == nil else {
                 self.captureSettingsRecoveryState.finishPresentation()
@@ -123,13 +113,7 @@ final class SceneController: UIResponder {
     private func presentError(_ message: String) {
         let alert = UIAlertController(title: "Visit failed", message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default))
-        navigator.activeNavigationController.present(alert, animated: true)
-    }
-
-    private func hideNavigationBarOnMainStack() {
-        guard let rootNav = navigator.rootViewController as? UINavigationController else { return }
-        rootNav.setNavigationBarHidden(true, animated: false)
-        rootNav.delegate = self
+        tabController.activeNavigator.activeNavigationController.present(alert, animated: true)
     }
 
     private static func url(from userActivity: NSUserActivity) -> URL? {
@@ -144,7 +128,7 @@ extension SceneController: UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = navigator.rootViewController
+        window.rootViewController = tabController
         window.makeKeyAndVisible()
         self.window = window
 
@@ -155,8 +139,6 @@ extension SceneController: UIWindowSceneDelegate {
         if let notificationResponse = connectionOptions.notificationResponse {
             PushNotificationResponseRouter.shared.receive(notificationResponse)
         }
-
-        hideNavigationBarOnMainStack()
 
         if let coldLaunchURL = connectionOptions.urlContexts.first?.url,
            AuthApi.isKakaoTalkLoginUrl(coldLaunchURL) {
@@ -196,7 +178,7 @@ extension SceneController: UIWindowSceneDelegate {
         guard didEnterBackground else { return }
 
         didEnterBackground = false
-        navigator.activeWebView.evaluateJavaScript(Self.appResumedScript, completionHandler: nil)
+        tabController.activeNavigator.activeWebView.evaluateJavaScript(Self.appResumedScript, completionHandler: nil)
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -217,7 +199,7 @@ extension SceneController: NavigatorDelegate {
 
     func visitableDidFailRequest(_ visitable: any Visitable, error: HotwireNativeError, retryHandler: RetryBlock?) {
         if error.statusCode == 401 {
-            navigator.route(AppEnvironment.signInURL)
+            tabController.route(AppEnvironment.signInURL)
             return
         }
 
