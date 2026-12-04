@@ -15,14 +15,15 @@ struct BottomBarMetrics {
         let minimumWidth: CGFloat = 5 * 44
         // Reduce the side margins in narrow windows to preserve the button hit areas.
         let expandedWidth = min(460, containerWidth, max(minimumWidth / compactScale, containerWidth - 46))
-        let height: CGFloat = isCompact ? 51 : Self.expandedHeight
+        let height: CGFloat = isCompact ? 44 : Self.expandedHeight
         let width = isCompact ? max(min(containerWidth, minimumWidth), expandedWidth * compactScale) : expandedWidth
 
         capsuleSize = CGSize(width: width, height: height)
-        iconSize = isCompact ? 20 : 22
-        avatarSize = isCompact ? 26 : Self.maximumAvatarSize
+        iconSize = isCompact ? 19 : 22
+        avatarSize = isCompact ? 25 : Self.maximumAvatarSize
         reservedFootprint = Self.expandedFootprint(bottomSafeAreaInset: bottomSafeAreaInset)
-        bottomGap = reservedFootprint - (Self.expandedHeight + height) / 2
+        // The bottom edge stays put, so the whole bar gets shorter while scrolling down.
+        bottomGap = reservedFootprint - Self.expandedHeight
     }
 
     static func expandedFootprint(bottomSafeAreaInset: CGFloat) -> CGFloat {

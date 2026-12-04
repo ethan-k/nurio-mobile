@@ -12,17 +12,18 @@ final class BottomBarMetricsTests: XCTestCase {
         XCTAssertEqual(metrics.reservedFootprint, 82)
     }
 
-    func testCompactMetricsPreserveTheCenterAndReservedFootprint() {
+    func testCompactBarIsMuchShorterAndKeepsItsBottomEdge() {
         for safeAreaInset: CGFloat in [0, 34] {
             let expanded = BottomBarMetrics(isCompact: false, containerWidth: 440, bottomSafeAreaInset: safeAreaInset)
             let compact = BottomBarMetrics(isCompact: true, containerWidth: 440, bottomSafeAreaInset: safeAreaInset)
 
             XCTAssertEqual(compact.capsuleSize.width, expanded.capsuleSize.width * 0.85, accuracy: 0.001)
-            XCTAssertEqual(compact.capsuleSize.height, 51)
-            XCTAssertEqual(compact.iconSize, 20)
-            XCTAssertEqual(compact.avatarSize, 26)
-            XCTAssertEqual(compact.bottomGap + compact.capsuleSize.height / 2,
-                           expanded.bottomGap + expanded.capsuleSize.height / 2)
+            XCTAssertEqual(compact.capsuleSize.height, 44)
+            XCTAssertEqual(compact.iconSize, 19)
+            XCTAssertEqual(compact.avatarSize, 25)
+            XCTAssertEqual(compact.bottomGap, expanded.bottomGap)
+            XCTAssertEqual(expanded.capsuleSize.height + expanded.bottomGap
+                           - (compact.capsuleSize.height + compact.bottomGap), 15)
             XCTAssertEqual(compact.reservedFootprint, expanded.reservedFootprint)
         }
     }

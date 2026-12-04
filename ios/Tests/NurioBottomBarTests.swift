@@ -33,7 +33,9 @@ final class NurioBottomBarTests: XCTestCase {
 
         bar.setCompact(true, animated: false)
 
-        XCTAssertEqual(buttons[0].bounds.height, 51)
+        XCTAssertEqual(buttons[0].bounds.height, 44)
+        XCTAssertFalse(bar.point(inside: CGPoint(x: 220, y: 740), with: nil))
+        XCTAssertTrue(bar.point(inside: CGPoint(x: 220, y: 790), with: nil))
         XCTAssertEqual(buttons[0].bounds.width, expandedItemWidth * 0.85, accuracy: 0.001)
         XCTAssertFalse(bar.point(inside: CGPoint(x: 30, y: 762.5), with: nil))
         for button in buttons {
