@@ -28,7 +28,11 @@
 		A000000000000000000000D1 /* NurioTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D2 /* NurioTabBarController.swift */; };
 		9F5D8579AF714C7F9053E101 /* TabBarVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */; };
 		9F5D8579AF714C7F9053E201 /* TabBarScrollState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E202 /* TabBarScrollState.swift */; };
+		9F5D8579AF714C7F9053E301 /* BottomBarMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E302 /* BottomBarMetrics.swift */; };
+		9F5D8579AF714C7F9053E303 /* NurioBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E304 /* NurioBottomBar.swift */; };
 		9F5D8579AF714C7F9053E203 /* TabBarScrollStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E204 /* TabBarScrollStateTests.swift */; };
+		9F5D8579AF714C7F9053E305 /* BottomBarMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E306 /* BottomBarMetricsTests.swift */; };
+		9F5D8579AF714C7F9053E307 /* NurioBottomBarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E308 /* NurioBottomBarTests.swift */; };
 		9F5D8579AF714C7F9053E105 /* ProfileTabAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */; };
 		A00000000000000000000003 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000033 /* AppEnvironment.swift */; };
 		A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000034 /* AppRouteCoordinator.swift */; };
@@ -128,6 +132,8 @@
 		A000000000000000000000D2 /* NurioTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioTabBarController.swift; sourceTree = "<group>"; };
 		9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarVisibility.swift; sourceTree = "<group>"; };
 		9F5D8579AF714C7F9053E202 /* TabBarScrollState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarScrollState.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E302 /* BottomBarMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarMetrics.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E304 /* NurioBottomBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioBottomBar.swift; sourceTree = "<group>"; };
 		9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTabAvatar.swift; sourceTree = "<group>"; };
 		A00000000000000000000033 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		A00000000000000000000034 /* AppRouteCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouteCoordinator.swift; sourceTree = "<group>"; };
@@ -147,6 +153,8 @@
 		A00000000000000000000041 /* NurioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioTests.swift; sourceTree = "<group>"; };
 		9F5D8579AF714C7F9053E104 /* TabBarVisibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarVisibilityTests.swift; sourceTree = "<group>"; };
 		9F5D8579AF714C7F9053E204 /* TabBarScrollStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarScrollStateTests.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E306 /* BottomBarMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarMetricsTests.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E308 /* NurioBottomBarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioBottomBarTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000042 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A00000000000000000000043 /* NativeAppleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAppleSignInCoordinator.swift; sourceTree = "<group>"; };
 		A00000000000000000000044 /* Nurio.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nurio.entitlements; sourceTree = "<group>"; };
@@ -283,6 +291,8 @@
 				A000000000000000000000D2 /* NurioTabBarController.swift */,
 				9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */,
 				9F5D8579AF714C7F9053E202 /* TabBarScrollState.swift */,
+				9F5D8579AF714C7F9053E302 /* BottomBarMetrics.swift */,
+				9F5D8579AF714C7F9053E304 /* NurioBottomBar.swift */,
 				9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */,
 				F90000000000000000000031 /* MicrophoneCapturePolicy.swift */,
 				A0000000000000000000003E /* Info.plist */,
@@ -348,6 +358,8 @@
 				A00000000000000000000041 /* NurioTests.swift */,
 				9F5D8579AF714C7F9053E104 /* TabBarVisibilityTests.swift */,
 				9F5D8579AF714C7F9053E204 /* TabBarScrollStateTests.swift */,
+				9F5D8579AF714C7F9053E306 /* BottomBarMetricsTests.swift */,
+				9F5D8579AF714C7F9053E308 /* NurioBottomBarTests.swift */,
 				F70000000000000000000032 /* PaymentGatewayPresentationTests.swift */,
 				F40000000000000000000031 /* NativeImageCacheTests.swift */,
 				F10000000000000000000031 /* NativeLocaleBootstrapTests.swift */,
@@ -590,6 +602,8 @@
 				A000000000000000000000D1 /* NurioTabBarController.swift in Sources */,
 				9F5D8579AF714C7F9053E101 /* TabBarVisibility.swift in Sources */,
 				9F5D8579AF714C7F9053E201 /* TabBarScrollState.swift in Sources */,
+				9F5D8579AF714C7F9053E301 /* BottomBarMetrics.swift in Sources */,
+				9F5D8579AF714C7F9053E303 /* NurioBottomBar.swift in Sources */,
 				9F5D8579AF714C7F9053E105 /* ProfileTabAvatar.swift in Sources */,
 				F20000000000000000000002 /* SceneStartupCoordinator.swift in Sources */,
 				A00000000000000000000003 /* AppEnvironment.swift in Sources */,
@@ -632,6 +646,8 @@
 				A00000000000000000000010 /* NurioTests.swift in Sources */,
 				9F5D8579AF714C7F9053E103 /* TabBarVisibilityTests.swift in Sources */,
 				9F5D8579AF714C7F9053E203 /* TabBarScrollStateTests.swift in Sources */,
+				9F5D8579AF714C7F9053E305 /* BottomBarMetricsTests.swift in Sources */,
+				9F5D8579AF714C7F9053E307 /* NurioBottomBarTests.swift in Sources */,
 				F70000000000000000000002 /* PaymentGatewayPresentationTests.swift in Sources */,
 				F40000000000000000000001 /* NativeImageCacheTests.swift in Sources */,
 				F10000000000000000000001 /* NativeLocaleBootstrapTests.swift in Sources */,

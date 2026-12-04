@@ -22,7 +22,7 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
         }
 
-        var item: UITabBarItem {
+        var item: NurioBottomBar.Item {
             let symbol: String
             switch self {
             case .home: symbol = "house"
@@ -32,13 +32,7 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             case .profile: symbol = "person.crop.circle"
             }
 
-            let item = UITabBarItem(
-                title: title,
-                image: UIImage(systemName: symbol),
-                selectedImage: UIImage(systemName: "\(symbol).fill")
-            )
-            item.accessibilityLabel = title
-            return item
+            return NurioBottomBar.Item(title: title, symbol: symbol)
         }
     }
 
@@ -50,7 +44,9 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private var tabBarScroll = TabBarScrollState()
     private weak var observedScrollView: UIScrollView?
     private var scrollObservation: NSKeyValueObservation?
-    private let profileTabItem = Tab.profile.item
+    private let bottomBar = NurioBottomBar(items: Tab.allCases.map(\.item))
+    private var appliedTabIndex = 0
+    private var isChangingSelection = false
     private let avatarCache: NSCache<NSURL, UIImage> = {
         let cache = NSCache<NSURL, UIImage>()
         cache.countLimit = 24
@@ -59,7 +55,14 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private var avatarURL: URL?
     private var avatarRequestID: UUID?
     private var avatarPhoto: UIImage?
-    private weak var legacyInsetController: UIViewController?
+
+    override var selectedIndex: Int {
+        didSet { synchronizeProgrammaticSelection() }
+    }
+
+    override var selectedViewController: UIViewController? {
+        didSet { synchronizeProgrammaticSelection() }
+    }
 
     private var selectedMainWebView: WKWebView? {
         navigators[selectedIndex]?.session.webView
@@ -74,11 +77,12 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         var controllers = viewControllers ?? []
         let navigator = makeNavigator(Tab.allCases[index])
         let rootController = navigator.rootViewController
-        rootController.tabBarItem = controllers[index].tabBarItem
         navigators[index] = navigator
         controllers[index] = rootController
+        isChangingSelection = true
         setViewControllers(controllers, animated: false)
         selectedIndex = index
+        isChangingSelection = false
         return navigator
     }
 
@@ -109,26 +113,49 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         }
 
         super.init(nibName: nil, bundle: nil)
-        viewControllers = Tab.allCases.map { tab in
+        viewControllers = Tab.allCases.map { _ in
             let placeholder = UINavigationController()
-            placeholder.tabBarItem = tab == .profile ? profileTabItem : tab.item
             placeholder.setNavigationBarHidden(true, animated: false)
             return placeholder
         }
         selectedIndex = 0
         delegate = self
-        // Monochrome: selected tab in the label color, others gray.
-        tabBar.tintColor = .label
-        tabBar.unselectedItemTintColor = .secondaryLabel
-        if #available(iOS 26.0, *) {
-            tabBarMinimizeBehavior = .never
-        }
+        bottomBar.delegate = self
         TabBarVisibilityMessageHandler.register(self)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("NurioTabBarController must be created programmatically.")
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        hideSystemTabBar()
+        bottomBar.frame = view.bounds
+        bottomBar.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(bottomBar)
+        synchronizeProgrammaticSelection()
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        hideSystemTabBar()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        hideSystemTabBar()
+        view.bringSubviewToFront(bottomBar)
+        updateContentBottomInset()
+    }
+
+    private func hideSystemTabBar() {
+        if #available(iOS 18.0, *), !isTabBarHidden {
+            setTabBarHidden(true, animated: false)
+        }
+        tabBar.alpha = 0
+        tabBar.isHidden = true
     }
 
     func start() {
@@ -203,35 +230,13 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             isUserScrolling: isUserScrolling
         )
         if tabBarScroll.isCompact != wasCompact {
-            updateTabLabels(animated: true)
+            bottomBar.setCompact(tabBarScroll.isCompact, animated: true)
         }
     }
 
     private func resetTabBarScroll() {
-        guard tabBarVisibility.isVisible(for: selectedMainWebView) else { return }
-        let wasCompact = tabBarScroll.isCompact
         tabBarScroll = TabBarScrollState()
-        if wasCompact {
-            updateTabLabels(animated: false)
-        }
-    }
-
-    private func updateTabLabels(animated: Bool) {
-        let update = {
-            for (tab, controller) in zip(Tab.allCases, self.viewControllers ?? []) {
-                controller.tabBarItem.title = self.tabBarScroll.isCompact ? nil : tab.title
-            }
-        }
-        if animated && !UIAccessibility.isReduceMotionEnabled {
-            UIView.transition(
-                with: tabBar,
-                duration: 0.2,
-                options: [.transitionCrossDissolve, .allowUserInteraction, .beginFromCurrentState],
-                animations: update
-            )
-        } else {
-            update()
-        }
+        bottomBar.setCompact(tabBarScroll.isCompact, animated: false)
     }
 
     private func updateProfileAvatar(_ avatar: TabBarReport.Avatar) {
@@ -269,15 +274,16 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
 
     private func applyProfileAvatar() {
         guard let avatarPhoto else {
-            let fallback = Tab.profile.item
-            profileTabItem.image = fallback.image
-            profileTabItem.selectedImage = fallback.selectedImage
+            bottomBar.setProfileAvatar(nil, selectedImage: nil)
             return
         }
         let scale = traitCollection.displayScale
         let ringColor = UIColor.label.resolvedColor(with: traitCollection)
-        profileTabItem.image = ProfileTabAvatar.icon(from: avatarPhoto, scale: scale)
-        profileTabItem.selectedImage = ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, ringColor: ringColor)
+        bottomBar.setProfileAvatar(
+            ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, size: BottomBarMetrics.maximumAvatarSize),
+            selectedImage: ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, size: BottomBarMetrics.maximumAvatarSize,
+                                                 ringColor: ringColor)
+        )
     }
 
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
@@ -290,41 +296,62 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     }
 
     private func applyTabBarVisibility(_ visible: Bool) {
-        let hidden = !visible
-        if #available(iOS 18.0, *) {
-            if isTabBarHidden != hidden {
-                if visible { resetTabBarScroll() }
-                setTabBarHidden(hidden, animated: true)
-            }
-        } else {
-            if visible && tabBar.isHidden { resetTabBarScroll() }
-            tabBar.isHidden = hidden
-            view.setNeedsLayout()
+        if visible != bottomBar.isVisible {
+            if visible { resetTabBarScroll() }
+            bottomBar.setVisible(visible, animated: viewIfLoaded?.window != nil)
         }
+        updateContentBottomInset()
     }
 
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        if #unavailable(iOS 18.0) {
-            updateLegacyBottomInset()
-        }
-    }
+    private func updateContentBottomInset() {
+        guard let controller = selectedViewController,
+              let content = controller.viewIfLoaded, content.window != nil else { return }
 
-    private func updateLegacyBottomInset() {
-        let controller = tabBar.isHidden ? selectedViewController : nil
-        if legacyInsetController !== controller {
-            legacyInsetController?.additionalSafeAreaInsets.bottom = 0
-            legacyInsetController = controller
-        }
+        let deviceInset = view.safeAreaInsets.bottom
+        let footprint = bottomBar.isVisible ? BottomBarMetrics.expandedFootprint(bottomSafeAreaInset: deviceInset) : 0
+        let bottomFromScreen = view.bounds.maxY - content.convert(content.bounds, to: view).maxY
+        let desiredInset = max(0, max(deviceInset, footprint) - bottomFromScreen)
 
-        guard let controller, let contentView = controller.viewIfLoaded, contentView.window != nil else { return }
-        // Hiding the legacy bar can leave its space in the child's safe area.
-        let insets = controller.additionalSafeAreaInsets
-        let barInset = contentView.safeAreaInsets.bottom - insets.bottom - view.safeAreaInsets.bottom
-        let bottom = -max(0, barInset)
+        // On older UIKit versions the hidden system bar can still contribute to the child's inset.
+        var insets = controller.additionalSafeAreaInsets
+        let inheritedInset = content.safeAreaInsets.bottom - insets.bottom
+        let bottom = desiredInset - inheritedInset
         if insets.bottom != bottom {
-            controller.additionalSafeAreaInsets.bottom = bottom
+            insets.bottom = bottom
+            controller.additionalSafeAreaInsets = insets
         }
+    }
+
+    private func synchronizeProgrammaticSelection() {
+        guard isViewLoaded, !isChangingSelection, selectedViewController != nil,
+              selectedIndex != appliedTabIndex else { return }
+        refreshSelection(startNavigator: !startedTabs.isEmpty)
+    }
+
+    private func refreshSelection(startNavigator: Bool) {
+        appliedTabIndex = selectedIndex
+        bottomBar.setSelectedIndex(selectedIndex, animated: viewIfLoaded?.window != nil)
+        if startNavigator { start() }
+        observeSelectedScrollView()
+        resetTabBarScroll()
+        applyTabBarVisibility(tabBarVisibility.isVisible(for: selectedMainWebView))
+    }
+}
+
+extension NurioTabBarController: NurioBottomBarDelegate {
+    func bottomBar(_ bar: NurioBottomBar, didTap index: Int) {
+        guard let controller = viewControllers?[index],
+              tabBarController(self, shouldSelect: controller) else { return }
+
+        if index != selectedIndex {
+            isChangingSelection = true
+            selectedIndex = index
+            isChangingSelection = false
+        } else if let navigation = navigators[index]?.rootViewController, navigation.viewControllers.count > 1 {
+            // The system tab bar popped to the root on a re-tap; keep that.
+            navigation.popToRootViewController(animated: true)
+        }
+        tabBarController(self, didSelect: controller)
     }
 }
 
@@ -340,10 +367,7 @@ extension NurioTabBarController: UITabBarControllerDelegate {
     }
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        start()
-        observeSelectedScrollView()
-        applyTabBarVisibility(tabBarVisibility.isVisible(for: selectedMainWebView))
-        resetTabBarScroll()
+        refreshSelection(startNavigator: true)
 
         if shouldScrollToTop {
             let scrollView = activeNavigator.activeWebView.scrollView

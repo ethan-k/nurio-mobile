@@ -112,6 +112,19 @@ final class ProfileTabAvatarTests: XCTestCase {
         XCTAssertEqual(try pixel(in: selected, x: 1, y: 26), [255, 0, 0, 255])
     }
 
+    @MainActor
+    func testIconCanBeRenderedLargerWithTheRingOnTheEdge() throws {
+        let photo = UIGraphicsImageRenderer(size: CGSize(width: 20, height: 20)).image { context in
+            UIColor.blue.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 20, height: 20))
+        }
+        let selected = ProfileTabAvatar.icon(from: photo, scale: 2, size: 30, ringColor: .red)
+
+        XCTAssertEqual(selected.size, CGSize(width: 30, height: 30))
+        XCTAssertEqual(try pixel(in: selected, x: 30, y: 30), [0, 0, 255, 255])
+        XCTAssertEqual(try pixel(in: selected, x: 1, y: 30), [255, 0, 0, 255])
+    }
+
     private func pixel(in image: UIImage, x: Int, y: Int) throws -> [UInt8] {
         let crop = try XCTUnwrap(image.cgImage?.cropping(to: CGRect(x: x, y: y, width: 1, height: 1)))
         var rgba = [UInt8](repeating: 0, count: 4)

@@ -28,8 +28,8 @@ enum ProfileTabAvatar {
         return UIImage(cgImage: image)
     }
 
-    static func icon(from photo: UIImage, scale: CGFloat, ringColor: UIColor? = nil) -> UIImage {
-        let canvas = CGRect(x: 0, y: 0, width: 26, height: 26)
+    static func icon(from photo: UIImage, scale: CGFloat, size: CGFloat = 26, ringColor: UIColor? = nil) -> UIImage {
+        let canvas = CGRect(x: 0, y: 0, width: size, height: size)
         let circle = canvas.insetBy(dx: 2.5, dy: 2.5)
         let fillScale = max(circle.width / photo.size.width, circle.height / photo.size.height)
         let photoSize = CGSize(width: photo.size.width * fillScale, height: photo.size.height * fillScale)
