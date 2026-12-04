@@ -128,6 +128,13 @@ extension SceneController: UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let window = UIWindow(windowScene: windowScene)
+        // Unit tests run inside this app; a live web UI behind them races their WebKit timing.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+            window.rootViewController = UIViewController()
+            window.makeKeyAndVisible()
+            self.window = window
+            return
+        }
         window.rootViewController = tabController
         window.makeKeyAndVisible()
         self.window = window
