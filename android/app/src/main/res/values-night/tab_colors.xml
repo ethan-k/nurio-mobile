@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tab_surface_container">#222222</color>
+    <color name="tab_surface_container_highest">#454545</color>
+    <color name="tab_on_surface">#FFFFFF</color>
+    <color name="tab_on_surface_variant">#C5C5C5</color>
+    <color name="tab_ripple">#26FFFFFF</color>
+    <bool name="tab_light_navigation_bar">false</bool>
+</resources>

@@ -6,6 +6,7 @@ import com.nurio.android.BuildConfig
 import com.nurio.android.camera.CameraPermissionHost
 import com.nurio.android.microphone.MicPermissionHost
 import com.nurio.android.microphone.MicrophoneWebChromeClient
+import com.nurio.android.webview.NurioHotwireWebView
 import com.nurio.android.webview.PaymentWebChromeClient
 import dev.hotwire.core.turbo.webview.HotwireWebChromeClient
 import dev.hotwire.navigation.destinations.HotwireDestinationDeepLink
@@ -16,6 +17,16 @@ class WebFragment : HotwireWebFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         toolbarForNavigation()?.visibility = View.GONE
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (navigator.session.webView as? NurioHotwireWebView)?.refreshTabPage()
+    }
+
+    override fun onVisitRendered(location: String) {
+        super.onVisitRendered(location)
+        (navigator.session.webView as? NurioHotwireWebView)?.refreshTabPage()
     }
 
     override fun createWebChromeClient(): HotwireWebChromeClient {

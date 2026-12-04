@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">my nurio</string>
+    <string name="tab_events">Explore</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_clubs">Clubs</string>
+    <string name="tab_profile">Profile</string>
+</resources>

@@ -11,6 +11,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.view.View
+import android.webkit.WebView
 import java.util.UUID
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
@@ -40,13 +41,17 @@ import com.nurio.android.payments.PaymentRecovery
 import com.nurio.android.payments.PaymentRecoveryHost
 import com.nurio.android.payments.PendingPaymentRecovery
 import com.nurio.android.startup.MainActivityStartupCoordinator
+import com.nurio.android.fragments.WebFragment
+import com.nurio.android.tabs.CustomerTab
+import com.nurio.android.tabs.CustomerTabController
+import com.nurio.android.tabs.TabPageReport
 import com.nurio.android.webview.LegacyWebViewInsets
 import com.nurio.android.webview.PaymentPopupWindow
 import com.nurio.android.webview.PaymentNavigation
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import dev.hotwire.navigation.activities.HotwireActivity
 import dev.hotwire.navigation.navigator.Navigator
-import dev.hotwire.navigation.navigator.NavigatorConfiguration
 
 class MainActivity :
     HotwireActivity(),
@@ -71,10 +76,13 @@ class MainActivity :
     )
 
     private lateinit var startupCoordinator: MainActivityStartupCoordinator
+    private var tabs: CustomerTabController? = null
     private var hasResumedOnce = false
     private val navigationHandler = Handler(Looper.getMainLooper())
     private val navigationLifecycleCallbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
         override fun onFragmentResumed(fragmentManager: FragmentManager, fragment: Fragment) {
+            // A restored NavHost can already have its destination attached.
+            if (delegate.currentNavigator != null) startupCoordinator.onNavigatorReady()
             startupCoordinator.onDestinationStateChanged()
             publishVisibleLocation()
         }
@@ -89,7 +97,6 @@ class MainActivity :
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        LegacyWebViewInsets.applyIfNeeded(this)
 
         startupCoordinator = MainActivityStartupCoordinator(
             bootstrapLocale = {
@@ -100,7 +107,19 @@ class MainActivity :
             },
             initializeNavigator = {
                 setContentView(R.layout.activity_main)
-                delegate.setCurrentNavigator(navigatorConfigurations().first())
+                val bar = findViewById<BottomNavigationView>(R.id.customer_tabs)
+                LegacyWebViewInsets.applyIfNeeded(
+                    content = findViewById(R.id.main_container),
+                    webContent = findViewById(R.id.tab_content),
+                    bottomBar = bar,
+                )
+                val initialTab = CustomerTab.entries.firstOrNull {
+                    it.key == savedInstanceState?.getString(SELECTED_TAB_KEY)
+                } ?: CustomerTab.HOME
+                tabs = CustomerTabController(this, bar, initialTab) {
+                    startupCoordinator.onDestinationStateChanged()
+                    publishVisibleLocation()
+                }
             },
             route = { url -> delegate.currentNavigator?.route(url) },
             logFailure = { exception ->
@@ -113,6 +132,11 @@ class MainActivity :
         startupCoordinator.start()
 
         handleLaunchIntent(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(SELECTED_TAB_KEY, tabs?.selectedTab?.key)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -188,16 +212,21 @@ class MainActivity :
 
     override fun onNavigatorReady(navigator: Navigator) {
         super.onNavigatorReady(navigator)
-        startupCoordinator.onNavigatorReady()
+        if (::startupCoordinator.isInitialized) startupCoordinator.onNavigatorReady()
     }
 
-    override fun navigatorConfigurations() = listOf(
-        NavigatorConfiguration(
-            name = "events",
-            startLocation = AppEnvironment.coldStartLocation(BuildConfig.BASE_URL),
-            navigatorHostId = R.id.nav_host_events
-        )
-    )
+    override fun navigatorConfigurations() = CustomerTab.entries.map { it.configuration }
+
+    internal fun onTabPageReported(webView: WebView, report: TabPageReport) {
+        val controller = tabs ?: return
+        val tab = CustomerTab.entries.firstOrNull {
+            val navigator = delegate.findNavigatorHost(it.hostId)?.navigator ?: return@firstOrNull false
+            val destination = navigator.currentDestination as? WebFragment ?: return@firstOrNull false
+            val session = navigator.session
+            session.webView === webView && session.currentVisit?.location == destination.location
+        } ?: return
+        controller.report(tab, report)
+    }
 
     private fun handleLaunchIntent(intent: Intent?) {
         handleAuthCallbackIntent(intent) ||
@@ -567,6 +596,7 @@ class MainActivity :
         const val EXTRA_NOTIFICATION_ID = "notification_id"
         const val APP_RESUMED_SCRIPT = "window.dispatchEvent(new Event(\"nurio:app-resumed\"))"
 
+        private const val SELECTED_TAB_KEY = "selected_customer_tab"
         private const val TAG = "MainActivity"
         private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1001
         private const val PAYMENT_RETURN_GRACE_PERIOD_MILLIS = 2_000L

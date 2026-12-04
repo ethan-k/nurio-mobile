@@ -5,12 +5,10 @@ import org.junit.Test
 
 class AppEnvironmentTest {
     @Test
-    fun `cold start location uses the base URL root`() {
-        assertEquals("https://nurio.kr/", AppEnvironment.coldStartLocation("https://nurio.kr"))
-    }
-
-    @Test
-    fun `cold start location normalizes a trailing slash`() {
-        assertEquals("https://nurio.kr/", AppEnvironment.coldStartLocation("https://nurio.kr/"))
+    fun tabRootsAreBuiltFromTheAppEnvironment() {
+        for (tab in listOf("home", "events", "chat", "clubs", "profile")) {
+            assertEquals("https://nurio.kr/$tab", AppEnvironment.tabLocation("https://nurio.kr", tab))
+            assertEquals("https://nurio.kr/$tab", AppEnvironment.tabLocation("https://nurio.kr/", tab))
+        }
     }
 }

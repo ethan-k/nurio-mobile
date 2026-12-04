@@ -50,7 +50,7 @@ class CheckoutColdBootRouteDecisionHandler : Router.RouteDecisionHandler {
         configuration: NavigatorConfiguration,
         activity: HotwireActivity
     ): Router.Decision {
-        val session = activity.delegate.currentNavigator?.session
+        val session = activity.delegate.findNavigatorHost(configuration.navigatorHostId)?.navigator?.session
         val stuckUrl = session?.webView?.url
         val baseHost = configuration.startLocation.toUri().host?.lowercase()
 

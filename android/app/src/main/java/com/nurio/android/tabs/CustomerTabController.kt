@@ -1,0 +1,123 @@
+package com.nurio.android.tabs
+
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.fragment.app.commitNow
+import androidx.lifecycle.Lifecycle
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.nurio.android.MainActivity
+import com.nurio.android.R
+import com.nurio.android.fragments.WebFragment
+import dev.hotwire.navigation.navigator.NavigatorHost
+
+internal class CustomerTabController(
+    private val activity: MainActivity,
+    private val bar: BottomNavigationView,
+    initialTab: CustomerTab,
+    private val onTabChanged: () -> Unit,
+) {
+    private val pages = TabPageState()
+    private val fragments = activity.supportFragmentManager
+    private val avatar: ProfileTabAvatar
+    private val systemBars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+    private val originalLightNavigationBar = systemBars.isAppearanceLightNavigationBars
+    var selectedTab = initialTab
+        private set
+
+    init {
+        // The state-list vectors supply their own colors. The photo keeps its pixels.
+        bar.itemIconTintList = null
+        // Material 1.12 uses the legacy system-window bottom inset, which can
+        // include the IME. Keep this bar docked to the navigation-bar inset.
+        ViewCompat.setOnApplyWindowInsetsListener(bar) { view, insets ->
+            val navigation = insets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(navigation.left, view.paddingTop, navigation.right, navigation.bottom)
+            insets
+        }
+        ViewCompat.requestApplyInsets(bar)
+        avatar = ProfileTabAvatar(activity, bar.menu.addTabs())
+        bar.menu.findItem(initialTab.itemId).isChecked = true
+        mount(initialTab)
+        render()
+        bar.setOnItemSelectedListener { item ->
+            if (fragments.isStateSaved || activity.delegate.currentNavigator?.currentDestination !is WebFragment) {
+                return@setOnItemSelectedListener false
+            }
+            selectedTab = CustomerTab.entries.first { it.itemId == item.itemId }
+            mount(selectedTab)
+            render()
+            onTabChanged()
+            true
+        }
+        bar.setOnItemReselectedListener {
+            val navigator = activity.delegate.currentNavigator ?: return@setOnItemReselectedListener
+            if (fragments.isStateSaved || navigator.currentDestination !is WebFragment) {
+                return@setOnItemReselectedListener
+            }
+            if (navigator.isAtStartDestination()) {
+                val webView = navigator.session.webView
+                webView.scrollTo(webView.scrollX, 0)
+            } else {
+                navigator.clearAll()
+            }
+        }
+    }
+
+    fun report(tab: CustomerTab, report: TabPageReport) {
+        pages.update(tab, report)
+        if (tab == selectedTab) render()
+    }
+
+    private fun mount(tab: CustomerTab) {
+        activity.delegate.setCurrentNavigator(tab.configuration)
+        fragments.commitNow {
+            // Let Hotwire handle system Back. Popping directly through the primary
+            // NavHost bypasses Hotwire's WebView detach before navigation.
+            setPrimaryNavigationFragment(null)
+            CustomerTab.entries.forEach { candidate ->
+                val existing = fragments.findFragmentById(candidate.hostId)
+                if (candidate == tab) {
+                    val host = existing ?: NavigatorHost().also { add(candidate.hostId, it) }
+                    show(host)
+                    setMaxLifecycle(host, Lifecycle.State.RESUMED)
+                } else if (existing != null) {
+                    hide(existing)
+                    setMaxLifecycle(existing, Lifecycle.State.STARTED)
+                }
+            }
+        }
+    }
+
+    private fun render() {
+        val visible = pages.isVisible(selectedTab)
+        bar.isVisible = visible
+        systemBars.isAppearanceLightNavigationBars = if (visible) {
+            activity.resources.getBoolean(R.bool.tab_light_navigation_bar)
+        } else {
+            originalLightNavigationBar
+        }
+
+        val report = pages.page(selectedTab) ?: return
+        when (val image = report.avatar) {
+            AvatarReport.Absent -> if (!report.hasNavigation) avatar.show(null) else Unit
+            AvatarReport.Clear -> avatar.show(null)
+            is AvatarReport.Photo -> avatar.show(image.url)
+        }
+    }
+
+    private fun android.view.Menu.addTabs(): android.view.MenuItem {
+        for (tab in CustomerTab.entries) {
+            add(0, tab.itemId, tab.ordinal, tab.title).apply {
+                isCheckable = true
+                setContentDescription(activity.getString(tab.title))
+                setIcon(tab.icon)
+            }
+        }
+        return findItem(CustomerTab.PROFILE.itemId)
+    }
+}

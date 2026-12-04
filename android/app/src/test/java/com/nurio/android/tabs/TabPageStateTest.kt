@@ -1,0 +1,98 @@
+package com.nurio.android.tabs
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TabPageStateTest {
+    @Test
+    fun visibilityDefaultsToVisibleAndFollowsEachTabsOwnPages() {
+        val state = TabPageState()
+        CustomerTab.entries.forEach { assertTrue(state.isVisible(it)) }
+
+        state.update(CustomerTab.EVENTS, TabPageReport.noNavigation)
+        assertFalse(state.isVisible(CustomerTab.EVENTS))
+        assertTrue(state.isVisible(CustomerTab.HOME))
+
+        state.update(CustomerTab.EVENTS, TabPageReport(true, AvatarReport.Absent))
+        state.update(CustomerTab.PROFILE, TabPageReport.noNavigation)
+        assertTrue(state.isVisible(CustomerTab.EVENTS))
+        assertFalse(state.isVisible(CustomerTab.PROFILE))
+    }
+
+    @Test
+    fun reportsDistinguishAnAbsentAvatarFromAnExplicitNull() {
+        assertEquals(
+            TabPageReport(true, AvatarReport.Absent),
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":true}"""),
+        )
+        assertEquals(
+            TabPageReport(true, AvatarReport.Clear),
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"avatarURL":null}"""),
+        )
+        assertEquals(
+            TabPageReport.noNavigation,
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":false}"""),
+        )
+        assertEquals(
+            TabPageReport.noNavigation,
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":false,"avatarURL":"https://nurio.kr/photo"}"""),
+        )
+    }
+
+    @Test
+    fun acceptsOnlyAbsoluteHttpAndHttpsAvatarUrls() {
+        for (url in listOf("https://cdn.example.org/photo.webp", "http://localhost:3000/photo")) {
+            assertEquals(AvatarReport.Photo(url), reportAvatar(url))
+        }
+        for (url in listOf(
+            "/photo",
+            "file:///photo",
+            "data:image/png;base64,AAAA",
+            "javascript:alert(1)",
+            "ftp://example.org/photo",
+            "https:///photo",
+            "https://user@example.org/photo",
+            "https://example.org/bad path",
+        )) {
+            assertEquals("Unexpectedly accepted $url", AvatarReport.Clear, reportAvatar(url))
+        }
+    }
+
+    @Test
+    fun ignoresMalformedVisibilityReports() {
+        for (message in listOf(
+            "",
+            "[]",
+            "{}",
+            """{"hasNavigation":true}""",
+            """{"location":"$eventsLocation","hasNavigation":"true"}""",
+            """{"location":"$eventsLocation","hasNavigation":null}""",
+        )) {
+            assertNull(reportForEvents(message))
+        }
+    }
+
+    @Test
+    fun backToEventsIgnoresALateReportFromEventDetail() {
+        val detailLocation = "$eventsLocation/238"
+        val detailReport = """{"location":"$detailLocation","hasNavigation":false}"""
+
+        assertEquals(TabPageReport.noNavigation, TabPageReport.parseForLocation(detailReport, detailLocation))
+        assertEquals(
+            TabPageReport(true, AvatarReport.Absent),
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":true}"""),
+        )
+        assertNull(reportForEvents(detailReport))
+    }
+
+    private fun reportAvatar(url: String): AvatarReport? =
+        reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"avatarURL":"$url"}""")?.avatar
+
+    private fun reportForEvents(message: String): TabPageReport? =
+        TabPageReport.parseForLocation(message, eventsLocation)
+
+    private val eventsLocation = "https://nurio.kr/events"
+}

@@ -13,6 +13,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.webkit.WebResourceErrorCompat
 import androidx.webkit.WebViewClientCompat
+import com.nurio.android.BuildConfig
+import com.nurio.android.MainActivity
+import com.nurio.android.tabs.TabPageBridge
 import com.nurio.android.payments.PaymentCrashTelemetry
 import com.nurio.android.payments.findPaymentRecoveryHost
 import com.nurio.android.webview.images.NativeImageRequests
@@ -23,8 +26,16 @@ class NurioHotwireWebView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null
 ) : HotwireWebView(context, attrs) {
+    private val tabPageBridge = (context as? MainActivity)?.let { activity ->
+        TabPageBridge(this, BuildConfig.BASE_URL) { activity.onTabPageReported(this, it) }
+    }
+
     init {
         PaymentWebViewCompatibility.configure(this)
+    }
+
+    internal fun refreshTabPage(location: String? = url) {
+        tabPageBridge?.refresh(location)
     }
 
     override fun setWebViewClient(client: WebViewClient) {
@@ -81,10 +92,12 @@ private class PaymentAwareWebViewClient(
 
     override fun onPageFinished(view: WebView, url: String) {
         delegate.onPageFinished(view, url)
+        (view as? NurioHotwireWebView)?.refreshTabPage(url)
     }
 
     override fun onPageCommitVisible(view: WebView, url: String) {
         delegate.onPageCommitVisible(view, url)
+        (view as? NurioHotwireWebView)?.refreshTabPage(url)
     }
 
     override fun onScaleChanged(view: WebView, oldScale: Float, newScale: Float) {
