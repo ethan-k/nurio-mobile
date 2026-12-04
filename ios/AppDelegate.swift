@@ -73,6 +73,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     static func makeWebView(configuration: WKWebViewConfiguration) -> WKWebView {
         configuration.setURLSchemeHandler(NativeImageSchemeHandler(), forURLScheme: NativeImageURL.scheme)
         CameraCaptureRecoveryMessageHandler.install(in: configuration.userContentController)
+        TabBarVisibilityMessageHandler.install(in: configuration.userContentController)
         configuration.userContentController.addUserScript(WKUserScript(
             source: Self.hideWebTabBarScript,
             injectionTime: .atDocumentStart,
@@ -109,6 +110,27 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 });
                 observer.observe(document, { childList: true });
             }
+
+            const reportVisibility = () => {
+                const nav = document.querySelector('nav[data-member-navigation="mobile"]');
+                const report = { visible: nav !== null };
+                if (nav) {
+                    const avatarURL = nav.dataset.avatarUrl;
+                    report.avatarURL = null;
+                    if (avatarURL) {
+                        try {
+                            report.avatarURL = new URL(avatarURL, location.href).href;
+                        } catch {
+                            // A malformed photo URL uses the same fallback as a missing photo.
+                        }
+                    }
+                }
+                window.webkit?.messageHandlers?.\(TabBarVisibilityMessageHandler.messageName)?.postMessage(report);
+            };
+            document.addEventListener('turbo:load', reportVisibility);
+            document.addEventListener('turbo:render', reportVisibility);
+            window.addEventListener('pageshow', reportVisibility);
+            document.addEventListener('DOMContentLoaded', reportVisibility, { once: true });
         })();
         """
 

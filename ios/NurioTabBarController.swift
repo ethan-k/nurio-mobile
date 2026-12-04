@@ -28,11 +28,13 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             case .profile: symbol = "person.crop.circle"
             }
 
-            return UITabBarItem(
-                title: NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title"),
+            let item = UITabBarItem(
+                title: nil,
                 image: UIImage(systemName: symbol),
                 selectedImage: UIImage(systemName: "\(symbol).fill")
             )
+            item.accessibilityLabel = NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
+            return item
         }
     }
 
@@ -40,6 +42,21 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private var navigators: [Int: Navigator] = [:]
     private var startedTabs: Set<Int> = []
     private var shouldScrollToTop = false
+    private var tabBarVisibility = TabBarVisibility<WKWebView>()
+    private let profileTabItem = Tab.profile.item
+    private let avatarCache: NSCache<NSURL, UIImage> = {
+        let cache = NSCache<NSURL, UIImage>()
+        cache.countLimit = 24
+        return cache
+    }()
+    private var avatarURL: URL?
+    private var avatarRequestID: UUID?
+    private var avatarPhoto: UIImage?
+    private weak var legacyInsetController: UIViewController?
+
+    private var selectedMainWebView: WKWebView? {
+        navigators[selectedIndex]?.session.webView
+    }
 
     var activeNavigator: Navigator {
         let index = selectedIndex
@@ -87,15 +104,16 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         super.init(nibName: nil, bundle: nil)
         viewControllers = Tab.allCases.map { tab in
             let placeholder = UINavigationController()
-            placeholder.tabBarItem = tab.item
+            placeholder.tabBarItem = tab == .profile ? profileTabItem : tab.item
             placeholder.setNavigationBarHidden(true, animated: false)
             return placeholder
         }
         selectedIndex = 0
         delegate = self
-        if #available(iOS 26.0, *) {
-            tabBarMinimizeBehavior = .onScrollDown
-        }
+        // Monochrome: selected tab in the label color, others gray.
+        tabBar.tintColor = .label
+        tabBar.unselectedItemTintColor = .secondaryLabel
+        TabBarVisibilityMessageHandler.register(self)
     }
 
     @available(*, unavailable)
@@ -116,6 +134,112 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     func route(_ proposal: VisitProposal) {
         activeNavigator.route(proposal)
     }
+
+    fileprivate func reportTabBar(_ report: TabBarReport, from webView: WKWebView) {
+        let mainWebViews = navigators.values.map { $0.session.webView }
+        if let visibility = tabBarVisibility.record(
+            report.visible,
+            from: webView,
+            mainWebViews: mainWebViews,
+            selectedWebView: selectedMainWebView
+        ) {
+            applyTabBarVisibility(visibility)
+        }
+        if mainWebViews.contains(where: { $0 === webView }) {
+            updateProfileAvatar(report.avatar)
+        }
+    }
+
+    private func updateProfileAvatar(_ avatar: TabBarReport.Avatar) {
+        let appURL = AppEnvironment.baseURL
+        let allowsURL = { (url: URL) in ProfileTabAvatar.allows(url, appURL: appURL) }
+        let url: URL?
+        switch avatar {
+        case .unchanged: return
+        case .clear: url = nil
+        case .url(let reportedURL): url = allowsURL(reportedURL) ? reportedURL : nil
+        }
+
+        guard url != avatarURL else { return }
+        avatarURL = url
+        avatarRequestID = nil
+        avatarPhoto = url.flatMap { avatarCache.object(forKey: $0 as NSURL) }
+        applyProfileAvatar()
+        guard let url, avatarPhoto == nil else { return }
+
+        let requestID = UUID()
+        avatarRequestID = requestID
+        NativeImageDownload(url: url, configuration: .ephemeral, isAllowedURL: allowsURL,
+                            maximumBytes: ProfileTabAvatar.maximumDownloadBytes) { [weak self] result in
+            let photo = (try? result.get()).flatMap { ProfileTabAvatar.thumbnail(from: $0.data) }
+            DispatchQueue.main.async {
+                guard let self, self.avatarRequestID == requestID else { return }
+                self.avatarRequestID = nil
+                guard let photo else { return }
+                self.avatarCache.setObject(photo, forKey: url as NSURL)
+                self.avatarPhoto = photo
+                self.applyProfileAvatar()
+            }
+        }.start()
+    }
+
+    private func applyProfileAvatar() {
+        guard let avatarPhoto else {
+            let fallback = Tab.profile.item
+            profileTabItem.image = fallback.image
+            profileTabItem.selectedImage = fallback.selectedImage
+            return
+        }
+        let scale = traitCollection.displayScale
+        let ringColor = UIColor.label.resolvedColor(with: traitCollection)
+        profileTabItem.image = ProfileTabAvatar.icon(from: avatarPhoto, scale: scale)
+        profileTabItem.selectedImage = ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, ringColor: ringColor)
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if avatarPhoto != nil,
+           traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) ||
+           traitCollection.displayScale != previousTraitCollection?.displayScale {
+            applyProfileAvatar()
+        }
+    }
+
+    private func applyTabBarVisibility(_ visible: Bool) {
+        let hidden = !visible
+        if #available(iOS 18.0, *) {
+            if isTabBarHidden != hidden {
+                setTabBarHidden(hidden, animated: true)
+            }
+        } else {
+            tabBar.isHidden = hidden
+            view.setNeedsLayout()
+        }
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if #unavailable(iOS 18.0) {
+            updateLegacyBottomInset()
+        }
+    }
+
+    private func updateLegacyBottomInset() {
+        let controller = tabBar.isHidden ? selectedViewController : nil
+        if legacyInsetController !== controller {
+            legacyInsetController?.additionalSafeAreaInsets.bottom = 0
+            legacyInsetController = controller
+        }
+
+        guard let controller, let contentView = controller.viewIfLoaded, contentView.window != nil else { return }
+        // Hiding the legacy bar can leave its space in the child's safe area.
+        let insets = controller.additionalSafeAreaInsets
+        let barInset = contentView.safeAreaInsets.bottom - insets.bottom - view.safeAreaInsets.bottom
+        let bottom = -max(0, barInset)
+        if insets.bottom != bottom {
+            controller.additionalSafeAreaInsets.bottom = bottom
+        }
+    }
 }
 
 extension NurioTabBarController: UITabBarControllerDelegate {
@@ -131,6 +255,7 @@ extension NurioTabBarController: UITabBarControllerDelegate {
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         start()
+        applyTabBarVisibility(tabBarVisibility.isVisible(for: selectedMainWebView))
 
         if shouldScrollToTop {
             let scrollView = activeNavigator.activeWebView.scrollView
@@ -138,5 +263,32 @@ extension NurioTabBarController: UITabBarControllerDelegate {
             scrollView.setContentOffset(top, animated: true)
         }
         shouldScrollToTop = false
+    }
+}
+
+@MainActor
+final class TabBarVisibilityMessageHandler: NSObject, WKScriptMessageHandler {
+    static let messageName = "nurioTabBarVisibility"
+    private static let shared = TabBarVisibilityMessageHandler()
+    private let tabControllers = NSHashTable<NurioTabBarController>.weakObjects()
+
+    static func install(in controller: WKUserContentController) {
+        controller.removeScriptMessageHandler(forName: messageName)
+        controller.add(shared, name: messageName)
+    }
+
+    static func register(_ tabController: NurioTabBarController) {
+        shared.tabControllers.add(tabController)
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == Self.messageName,
+              message.frameInfo.isMainFrame,
+              let webView = message.webView,
+              let report = TabBarReport(body: message.body) else { return }
+
+        for tabController in tabControllers.allObjects {
+            tabController.reportTabBar(report, from: webView)
+        }
     }
 }

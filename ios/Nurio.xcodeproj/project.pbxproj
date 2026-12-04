@@ -26,6 +26,8 @@
 		A00000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000031 /* AppDelegate.swift */; };
 		A00000000000000000000002 /* SceneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000032 /* SceneController.swift */; };
 		A000000000000000000000D1 /* NurioTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000D2 /* NurioTabBarController.swift */; };
+		9F5D8579AF714C7F9053E101 /* TabBarVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */; };
+		9F5D8579AF714C7F9053E105 /* ProfileTabAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */; };
 		A00000000000000000000003 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000033 /* AppEnvironment.swift */; };
 		A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000034 /* AppRouteCoordinator.swift */; };
 		A00000000000000000000005 /* CustomerScopePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000035 /* CustomerScopePolicy.swift */; };
@@ -41,6 +43,7 @@
 		A0000000000000000000000E /* ios_v1.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003F /* ios_v1.json */; };
 		A0000000000000000000000F /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = A000000000000000000000C1 /* HotwireNative */; };
 		A00000000000000000000010 /* NurioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000041 /* NurioTests.swift */; };
+		9F5D8579AF714C7F9053E103 /* TabBarVisibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5D8579AF714C7F9053E104 /* TabBarVisibilityTests.swift */; };
 		A00000000000000000000011 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000042 /* PrivacyInfo.xcprivacy */; };
 		A00000000000000000000012 /* NativeAppleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000043 /* NativeAppleSignInCoordinator.swift */; };
 		AA8DFD8012AD9BD3F3E31160 /* LiveActivityTokenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0826D68B7EE68C13054AAAED /* LiveActivityTokenStoreTests.swift */; };
@@ -121,6 +124,8 @@
 		A00000000000000000000031 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A00000000000000000000032 /* SceneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneController.swift; sourceTree = "<group>"; };
 		A000000000000000000000D2 /* NurioTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioTabBarController.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarVisibility.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTabAvatar.swift; sourceTree = "<group>"; };
 		A00000000000000000000033 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		A00000000000000000000034 /* AppRouteCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouteCoordinator.swift; sourceTree = "<group>"; };
 		A00000000000000000000035 /* CustomerScopePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerScopePolicy.swift; sourceTree = "<group>"; };
@@ -137,6 +142,7 @@
 		A0000000000000000000003F /* ios_v1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = ios_v1.json; path = ../shared/configurations/ios_v1.json; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000040 /* NurioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NurioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000041 /* NurioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioTests.swift; sourceTree = "<group>"; };
+		9F5D8579AF714C7F9053E104 /* TabBarVisibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarVisibilityTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000042 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A00000000000000000000043 /* NativeAppleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAppleSignInCoordinator.swift; sourceTree = "<group>"; };
 		A00000000000000000000044 /* Nurio.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nurio.entitlements; sourceTree = "<group>"; };
@@ -271,6 +277,8 @@
 				F50000000000000000000031 /* NativeImageCache.swift */,
 				A00000000000000000000032 /* SceneController.swift */,
 				A000000000000000000000D2 /* NurioTabBarController.swift */,
+				9F5D8579AF714C7F9053E102 /* TabBarVisibility.swift */,
+				9F5D8579AF714C7F9053E106 /* ProfileTabAvatar.swift */,
 				F90000000000000000000031 /* MicrophoneCapturePolicy.swift */,
 				A0000000000000000000003E /* Info.plist */,
 				F90000000000000000000041 /* InfoPlist.strings */,
@@ -333,6 +341,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000041 /* NurioTests.swift */,
+				9F5D8579AF714C7F9053E104 /* TabBarVisibilityTests.swift */,
 				F70000000000000000000032 /* PaymentGatewayPresentationTests.swift */,
 				F40000000000000000000031 /* NativeImageCacheTests.swift */,
 				F10000000000000000000031 /* NativeLocaleBootstrapTests.swift */,
@@ -573,6 +582,8 @@
 				F50000000000000000000001 /* NativeImageCache.swift in Sources */,
 				A00000000000000000000002 /* SceneController.swift in Sources */,
 				A000000000000000000000D1 /* NurioTabBarController.swift in Sources */,
+				9F5D8579AF714C7F9053E101 /* TabBarVisibility.swift in Sources */,
+				9F5D8579AF714C7F9053E105 /* ProfileTabAvatar.swift in Sources */,
 				F20000000000000000000002 /* SceneStartupCoordinator.swift in Sources */,
 				A00000000000000000000003 /* AppEnvironment.swift in Sources */,
 				A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */,
@@ -612,6 +623,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00000000000000000000010 /* NurioTests.swift in Sources */,
+				9F5D8579AF714C7F9053E103 /* TabBarVisibilityTests.swift in Sources */,
 				F70000000000000000000002 /* PaymentGatewayPresentationTests.swift in Sources */,
 				F40000000000000000000001 /* NativeImageCacheTests.swift in Sources */,
 				F10000000000000000000001 /* NativeLocaleBootstrapTests.swift in Sources */,

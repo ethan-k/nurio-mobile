@@ -1,0 +1,56 @@
+import Foundation
+
+struct TabBarReport: Equatable {
+    enum Avatar: Equatable {
+        case unchanged
+        case clear
+        case url(URL)
+    }
+
+    let visible: Bool
+    let avatar: Avatar
+
+    init?(body: Any) {
+        guard let fields = body as? [String: Any], let visible = fields["visible"] as? Bool else { return nil }
+        self.visible = visible
+        if let value = fields["avatarURL"] {
+            if let string = value as? String, let url = URL(string: string), url.scheme != nil {
+                avatar = .url(url)
+            } else {
+                avatar = .clear
+            }
+        } else {
+            avatar = .unchanged
+        }
+    }
+}
+
+struct TabBarVisibility<WebView: AnyObject> {
+    private struct Report {
+        weak var webView: WebView?
+        let visible: Bool
+    }
+
+    private var reports: [ObjectIdentifier: Report] = [:]
+
+    func isVisible(for webView: WebView?) -> Bool {
+        guard let webView, let report = reports[ObjectIdentifier(webView)], report.webView === webView else {
+            return true
+        }
+        return report.visible
+    }
+
+    mutating func record(
+        _ visible: Bool,
+        from webView: WebView,
+        mainWebViews: [WebView],
+        selectedWebView: WebView?
+    ) -> Bool? {
+        guard mainWebViews.contains(where: { $0 === webView }) else { return nil }
+
+        // Hotwire can replace the main session's web view after a process termination.
+        reports = reports.filter { $0.value.webView != nil }
+        reports[ObjectIdentifier(webView)] = Report(webView: webView, visible: visible)
+        return webView === selectedWebView ? visible : nil
+    }
+}

@@ -306,6 +306,8 @@ final class NativeImageDownloader: NativeImageDownloading {
 final class NativeImageDownload: NSObject, URLSessionDataDelegate {
     private let url: URL
     private let configuration: URLSessionConfiguration
+    private let isAllowedURL: (URL) -> Bool
+    private let maximumBytes: Int
     private var completion: ((Result<NativeImage, Error>) -> Void)?
     private var session: URLSession?
     private var bytes = Data()
@@ -313,14 +315,18 @@ final class NativeImageDownload: NSObject, URLSessionDataDelegate {
     private var redirects = 0
 
     init(url: URL, configuration: URLSessionConfiguration,
+         isAllowedURL: @escaping (URL) -> Bool = NativeImageURL.isAllowed,
+         maximumBytes: Int = NativeImageCache.maximumImageBytes,
          completion: @escaping (Result<NativeImage, Error>) -> Void) {
         self.url = url
         self.configuration = configuration
+        self.isAllowedURL = isAllowedURL
+        self.maximumBytes = maximumBytes
         self.completion = completion
     }
 
     func start() {
-        guard NativeImageURL.isAllowed(url) else { finish(.failure(NativeImageError.invalidURL)); return }
+        guard isAllowedURL(url) else { finish(.failure(NativeImageError.invalidURL)); return }
         configuration.urlCache = nil
         configuration.httpCookieStorage = nil
         configuration.urlCredentialStorage = nil
@@ -352,7 +358,7 @@ final class NativeImageDownload: NSObject, URLSessionDataDelegate {
             finish(.failure(NativeImageError.invalidResponse))
             return
         }
-        guard response.expectedContentLength <= NativeImageCache.maximumImageBytes else {
+        guard response.expectedContentLength <= maximumBytes else {
             completionHandler(.cancel)
             finish(.failure(NativeImageError.tooLarge))
             return
@@ -363,7 +369,7 @@ final class NativeImageDownload: NSObject, URLSessionDataDelegate {
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
         guard completion != nil else { return }
-        guard bytes.count <= NativeImageCache.maximumImageBytes - data.count else {
+        guard bytes.count <= maximumBytes - data.count else {
             dataTask.cancel()
             finish(.failure(NativeImageError.tooLarge))
             return
@@ -379,7 +385,7 @@ final class NativeImageDownload: NSObject, URLSessionDataDelegate {
 
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
-        guard redirects < 5, let destination = request.url, NativeImageURL.isAllowed(destination) else {
+        guard redirects < 5, let destination = request.url, isAllowedURL(destination) else {
             completionHandler(nil)
             finish(.failure(NativeImageError.invalidRedirect))
             return
