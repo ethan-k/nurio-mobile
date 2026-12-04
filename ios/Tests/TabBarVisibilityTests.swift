@@ -50,6 +50,12 @@ final class TabBarVisibilityTests: XCTestCase {
 }
 
 final class TabBarReportTests: XCTestCase {
+    func testPageLoadIsOptionalOnVisibilityReports() {
+        XCTAssertEqual(TabBarReport(body: ["visible": true, "pageLoaded": true])?.pageLoaded, true)
+        XCTAssertEqual(TabBarReport(body: ["visible": true, "pageLoaded": false])?.pageLoaded, false)
+        XCTAssertEqual(TabBarReport(body: ["visible": true])?.pageLoaded, false)
+    }
+
     func testAvatarFieldDistinguishesMissingNullAndURL() {
         XCTAssertEqual(TabBarReport(body: ["visible": false])?.avatar, .unchanged)
         XCTAssertEqual(TabBarReport(body: ["visible": true, "avatarURL": NSNull()])?.avatar, .clear)

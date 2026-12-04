@@ -18,6 +18,10 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             }
         }
 
+        var title: String {
+            NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
+        }
+
         var item: UITabBarItem {
             let symbol: String
             switch self {
@@ -29,11 +33,11 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             }
 
             let item = UITabBarItem(
-                title: nil,
+                title: title,
                 image: UIImage(systemName: symbol),
                 selectedImage: UIImage(systemName: "\(symbol).fill")
             )
-            item.accessibilityLabel = NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
+            item.accessibilityLabel = title
             return item
         }
     }
@@ -43,6 +47,9 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private var startedTabs: Set<Int> = []
     private var shouldScrollToTop = false
     private var tabBarVisibility = TabBarVisibility<WKWebView>()
+    private var tabBarScroll = TabBarScrollState()
+    private weak var observedScrollView: UIScrollView?
+    private var scrollObservation: NSKeyValueObservation?
     private let profileTabItem = Tab.profile.item
     private let avatarCache: NSCache<NSURL, UIImage> = {
         let cache = NSCache<NSURL, UIImage>()
@@ -113,6 +120,9 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         // Monochrome: selected tab in the label color, others gray.
         tabBar.tintColor = .label
         tabBar.unselectedItemTintColor = .secondaryLabel
+        if #available(iOS 26.0, *) {
+            tabBarMinimizeBehavior = .never
+        }
         TabBarVisibilityMessageHandler.register(self)
     }
 
@@ -123,7 +133,9 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
 
     func start() {
         if startedTabs.insert(selectedIndex).inserted {
-            activeNavigator.start()
+            let navigator = activeNavigator
+            observeSelectedScrollView()
+            navigator.start()
         }
     }
 
@@ -144,9 +156,81 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             selectedWebView: selectedMainWebView
         ) {
             applyTabBarVisibility(visibility)
+            if report.pageLoaded {
+                observeSelectedScrollView()
+                resetTabBarScroll()
+            }
         }
         if mainWebViews.contains(where: { $0 === webView }) {
             updateProfileAvatar(report.avatar)
+        }
+    }
+
+    func mainNavigationWillShow(in navigationController: UINavigationController) {
+        guard navigationController === navigators[selectedIndex]?.rootViewController else { return }
+        observeSelectedScrollView()
+        resetTabBarScroll()
+    }
+
+    private func observeSelectedScrollView() {
+        let scrollView = selectedMainWebView?.scrollView
+        guard scrollView !== observedScrollView else { return }
+
+        scrollObservation = nil
+        observedScrollView = scrollView
+        // Hotwire owns the scroll view delegate and its refresh behavior.
+        scrollObservation = scrollView?.observe(\.contentOffset) { [weak self] scrollView, _ in
+            self?.updateTabBarScroll(from: scrollView)
+        }
+    }
+
+    private func updateTabBarScroll(from scrollView: UIScrollView) {
+        guard scrollView.window != nil,
+              let navigator = navigators[selectedIndex],
+              navigator.activeWebView.scrollView === scrollView,
+              navigator.session.webView.scrollView === scrollView,
+              tabBarVisibility.isVisible(for: navigator.session.webView) else { return }
+
+        let insets = scrollView.adjustedContentInset
+        var isUserScrolling = scrollView.isDragging || scrollView.isDecelerating
+        if #available(iOS 17.4, *), scrollView.isScrollAnimating {
+            isUserScrolling = false
+        }
+        let wasCompact = tabBarScroll.isCompact
+        tabBarScroll.update(
+            offset: scrollView.contentOffset.y + insets.top,
+            maximumOffset: max(0, scrollView.contentSize.height - scrollView.bounds.height + insets.top + insets.bottom),
+            isUserScrolling: isUserScrolling
+        )
+        if tabBarScroll.isCompact != wasCompact {
+            updateTabLabels(animated: true)
+        }
+    }
+
+    private func resetTabBarScroll() {
+        guard tabBarVisibility.isVisible(for: selectedMainWebView) else { return }
+        let wasCompact = tabBarScroll.isCompact
+        tabBarScroll = TabBarScrollState()
+        if wasCompact {
+            updateTabLabels(animated: false)
+        }
+    }
+
+    private func updateTabLabels(animated: Bool) {
+        let update = {
+            for (tab, controller) in zip(Tab.allCases, self.viewControllers ?? []) {
+                controller.tabBarItem.title = self.tabBarScroll.isCompact ? nil : tab.title
+            }
+        }
+        if animated && !UIAccessibility.isReduceMotionEnabled {
+            UIView.transition(
+                with: tabBar,
+                duration: 0.2,
+                options: [.transitionCrossDissolve, .allowUserInteraction, .beginFromCurrentState],
+                animations: update
+            )
+        } else {
+            update()
         }
     }
 
@@ -209,9 +293,11 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         let hidden = !visible
         if #available(iOS 18.0, *) {
             if isTabBarHidden != hidden {
+                if visible { resetTabBarScroll() }
                 setTabBarHidden(hidden, animated: true)
             }
         } else {
+            if visible && tabBar.isHidden { resetTabBarScroll() }
             tabBar.isHidden = hidden
             view.setNeedsLayout()
         }
@@ -255,7 +341,9 @@ extension NurioTabBarController: UITabBarControllerDelegate {
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         start()
+        observeSelectedScrollView()
         applyTabBarVisibility(tabBarVisibility.isVisible(for: selectedMainWebView))
+        resetTabBarScroll()
 
         if shouldScrollToTop {
             let scrollView = activeNavigator.activeWebView.scrollView

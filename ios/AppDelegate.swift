@@ -111,9 +111,11 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 observer.observe(document, { childList: true });
             }
 
-            const reportVisibility = () => {
+            const reportVisibility = (event) => {
                 const nav = document.querySelector('nav[data-member-navigation="mobile"]');
-                const report = { visible: nav !== null };
+                const pageLoaded = event.type === 'turbo:load' || event.type === 'DOMContentLoaded' ||
+                    (event.type === 'pageshow' && event.persisted);
+                const report = { visible: nav !== null, pageLoaded };
                 if (nav) {
                     const avatarURL = nav.dataset.avatarUrl;
                     report.avatarURL = null;

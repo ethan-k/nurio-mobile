@@ -271,5 +271,6 @@ extension SceneController: UINavigationControllerDelegate {
         animated: Bool
     ) {
         navigationController.setNavigationBarHidden(true, animated: animated)
+        tabController.mainNavigationWillShow(in: navigationController)
     }
 }

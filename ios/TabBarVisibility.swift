@@ -8,11 +8,13 @@ struct TabBarReport: Equatable {
     }
 
     let visible: Bool
+    let pageLoaded: Bool
     let avatar: Avatar
 
     init?(body: Any) {
         guard let fields = body as? [String: Any], let visible = fields["visible"] as? Bool else { return nil }
         self.visible = visible
+        pageLoaded = fields["pageLoaded"] as? Bool ?? false
         if let value = fields["avatarURL"] {
             if let string = value as? String, let url = URL(string: string), url.scheme != nil {
                 avatar = .url(url)
