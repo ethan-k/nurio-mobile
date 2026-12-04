@@ -36,12 +36,26 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         }
     }
 
-    private let navigators: [Navigator]
+    private let makeNavigator: (Tab) -> Navigator
+    private var navigators: [Int: Navigator] = [:]
     private var startedTabs: Set<Int> = []
     private var shouldScrollToTop = false
 
     var activeNavigator: Navigator {
-        navigators[selectedIndex]
+        let index = selectedIndex
+        if let navigator = navigators[index] {
+            return navigator
+        }
+
+        var controllers = viewControllers ?? []
+        let navigator = makeNavigator(Tab.allCases[index])
+        let rootController = navigator.rootViewController
+        rootController.tabBarItem = controllers[index].tabBarItem
+        navigators[index] = navigator
+        controllers[index] = rootController
+        setViewControllers(controllers, animated: false)
+        selectedIndex = index
+        return navigator
     }
 
     init(
@@ -51,7 +65,7 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         showMicrophoneSettingsRecovery: @escaping () -> Void,
         showCameraSettingsRecovery: @escaping () -> Void
     ) {
-        navigators = Tab.allCases.map { tab in
+        makeNavigator = { [weak navigatorDelegate, weak navigationControllerDelegate] tab in
             let navigator = Navigator(
                 configuration: .init(name: "Nurio-\(tab.rawValue)", startLocation: tab.startURL),
                 delegate: navigatorDelegate
@@ -65,14 +79,18 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             )
 
             let navigationController = navigator.rootViewController
-            navigationController.tabBarItem = tab.item
             navigationController.setNavigationBarHidden(true, animated: false)
             navigationController.delegate = navigationControllerDelegate
             return navigator
         }
 
         super.init(nibName: nil, bundle: nil)
-        viewControllers = navigators.map(\.rootViewController)
+        viewControllers = Tab.allCases.map { tab in
+            let placeholder = UINavigationController()
+            placeholder.tabBarItem = tab.item
+            placeholder.setNavigationBarHidden(true, animated: false)
+            return placeholder
+        }
         selectedIndex = 0
         delegate = self
         if #available(iOS 26.0, *) {
