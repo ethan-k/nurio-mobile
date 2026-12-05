@@ -23,6 +23,21 @@ class TabPageStateTest {
     }
 
     @Test
+    fun reportsCarryBadgeCountsOnlyWhenTheNavigationIsPresent() {
+        assertEquals(
+            TabBadges(chat = 2, profile = 1),
+            reportForEvents(
+                """{"location":"$eventsLocation","hasNavigation":true,"chatUnreadCount":2,"profileBadgeCount":1}"""
+            )?.badges,
+        )
+        assertEquals(
+            TabBadges(chat = 0, profile = 0),
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"chatUnreadCount":"x"}""")?.badges,
+        )
+        assertNull(reportForEvents("""{"location":"$eventsLocation","hasNavigation":false}""")?.badges)
+    }
+
+    @Test
     fun reportsDistinguishAnAbsentAvatarFromAnExplicitNull() {
         assertEquals(
             TabPageReport(true, AvatarReport.Absent),

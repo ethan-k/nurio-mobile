@@ -22,6 +22,10 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
         }
 
+        var index: Int {
+            Self.allCases.firstIndex(of: self)!
+        }
+
         var item: NurioBottomBar.Item {
             let symbol: String
             switch self {
@@ -190,6 +194,10 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         }
         if mainWebViews.contains(where: { $0 === webView }) {
             updateProfileAvatar(report.avatar)
+            if let badges = report.badges {
+                bottomBar.setBadge(badges.chat, at: Tab.chat.index)
+                bottomBar.setBadge(badges.profile, at: Tab.profile.index)
+            }
         }
     }
 

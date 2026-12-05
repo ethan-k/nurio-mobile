@@ -5,6 +5,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.intOrNull
 import java.net.URI
 
 internal class TabPageState {
@@ -19,9 +20,13 @@ internal class TabPageState {
     fun isVisible(tab: CustomerTab): Boolean = page(tab)?.hasNavigation ?: true
 }
 
+internal data class TabBadges(val chat: Int, val profile: Int)
+
 internal data class TabPageReport(
     val hasNavigation: Boolean,
     val avatar: AvatarReport,
+    // Null when the page has no member navigation, so the last known counts stay.
+    val badges: TabBadges? = null,
 ) {
     companion object {
         val noNavigation = TabPageReport(false, AvatarReport.Absent)
@@ -42,8 +47,16 @@ internal data class TabPageReport(
                     ?.content?.let(::avatarUrl)?.let { AvatarReport.Photo(it) } ?: AvatarReport.Clear
                 else -> AvatarReport.Clear
             }
-            return TabPageReport(true, avatar)
+            val badges = if ("chatUnreadCount" in data || "profileBadgeCount" in data) {
+                TabBadges(chat = data.count("chatUnreadCount"), profile = data.count("profileBadgeCount"))
+            } else {
+                null
+            }
+            return TabPageReport(true, avatar, badges)
         }
+
+        private fun JsonObject.count(key: String): Int =
+            (this[key] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull?.coerceAtLeast(0) ?: 0
 
         private fun avatarUrl(value: String): String? {
             val uri = runCatching { URI(value) }.getOrNull() ?: return null

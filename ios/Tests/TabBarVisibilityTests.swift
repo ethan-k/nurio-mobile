@@ -75,6 +75,14 @@ final class TabBarReportTests: XCTestCase {
         XCTAssertNil(TabBarReport(body: ["avatarURL": NSNull()]))
         XCTAssertNil(TabBarReport(body: ["visible": "true"]))
     }
+
+    func testBadgeCountsAreReadOnlyWhenTheNavigationReportsThem() {
+        let report = TabBarReport(body: ["visible": true, "chatUnreadCount": 2, "profileBadgeCount": 0])
+        XCTAssertEqual(report?.badges, TabBarReport.Badges(chat: 2, profile: 0))
+        XCTAssertNil(TabBarReport(body: ["visible": false])?.badges)
+        XCTAssertEqual(TabBarReport(body: ["visible": true, "chatUnreadCount": "x"])?.badges,
+                       TabBarReport.Badges(chat: 0, profile: 0))
+    }
 }
 
 final class ProfileTabAvatarTests: XCTestCase {

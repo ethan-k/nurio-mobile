@@ -70,7 +70,25 @@ internal class CustomerTabController(
 
     fun report(tab: CustomerTab, report: TabPageReport) {
         pages.update(tab, report)
+        report.badges?.let(::showBadges)
         if (tab == selectedTab) render()
+    }
+
+    private fun showBadges(badges: TabBadges) {
+        showBadge(CustomerTab.CHAT, badges.chat)
+        showBadge(CustomerTab.PROFILE, badges.profile)
+    }
+
+    private fun showBadge(tab: CustomerTab, count: Int) {
+        if (count > 0) {
+            bar.getOrCreateBadge(tab.itemId).apply {
+                maxCharacterCount = 3
+                number = count
+                isVisible = true
+            }
+        } else {
+            bar.removeBadge(tab.itemId)
+        }
     }
 
     private fun mount(tab: CustomerTab) {

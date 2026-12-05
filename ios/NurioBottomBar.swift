@@ -138,6 +138,11 @@ final class NurioBottomBar: UIView {
         setNeedsLayout()
     }
 
+    func setBadge(_ count: Int, at index: Int) {
+        guard buttons.indices.contains(index) else { return }
+        buttons[index].badgeCount = count
+    }
+
     private func animateLayout(animated: Bool) {
         setNeedsLayout()
         if animated && !UIAccessibility.isReduceMotionEnabled {
@@ -159,13 +164,34 @@ final class NurioBottomBar: UIView {
     private final class ItemButton: UIButton {
         private let item: Item
         private let icon = UIImageView()
+        private let badge = UILabel()
         var avatar: UIImage?
         var selectedAvatar: UIImage?
+
+        var badgeCount = 0 {
+            didSet {
+                guard badgeCount != oldValue else { return }
+                badge.text = badgeCount > 99 ? "99+" : "\(badgeCount)"
+                badge.isHidden = badgeCount <= 0
+                accessibilityValue = badgeCount > 0 ? badge.text : nil
+                setNeedsLayout()
+            }
+        }
 
         override var isSelected: Bool {
             didSet {
                 accessibilityTraits = isSelected ? [.button, .selected] : [.button]
             }
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            guard !badge.isHidden else { return }
+            let height: CGFloat = 18
+            let width = max(height, badge.intrinsicContentSize.width + 10)
+            badge.bounds.size = CGSize(width: width, height: height)
+            badge.layer.cornerRadius = height / 2
+            badge.center = CGPoint(x: icon.frame.maxX + width / 2 - 8, y: icon.frame.minY + 2)
         }
 
         init(item: Item) {
@@ -179,6 +205,14 @@ final class NurioBottomBar: UIView {
             icon.contentMode = .scaleAspectFit
             icon.isUserInteractionEnabled = false
             addSubview(icon)
+            badge.isHidden = true
+            badge.isUserInteractionEnabled = false
+            badge.backgroundColor = .systemRed
+            badge.textColor = .white
+            badge.font = .monospacedDigitSystemFont(ofSize: 11, weight: .bold)
+            badge.textAlignment = .center
+            badge.clipsToBounds = true
+            addSubview(badge)
         }
 
         @available(*, unavailable)

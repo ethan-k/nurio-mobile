@@ -109,6 +109,8 @@ internal class TabPageBridge(
                     const nav = document.querySelector(selector);
                     const report = { location: location.href, hasNavigation: Boolean(nav) };
                     if (nav) {
+                        report.chatUnreadCount = parseInt(nav.dataset.chatUnreadCount, 10) || 0;
+                        report.profileBadgeCount = parseInt(nav.dataset.profileBadgeCount, 10) || 0;
                         report.avatarURL = null;
                         if (nav.dataset.avatarUrl) {
                             try {

@@ -117,6 +117,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                     (event.type === 'pageshow' && event.persisted);
                 const report = { visible: nav !== null, pageLoaded };
                 if (nav) {
+                    report.chatUnreadCount = parseInt(nav.dataset.chatUnreadCount, 10) || 0;
+                    report.profileBadgeCount = parseInt(nav.dataset.profileBadgeCount, 10) || 0;
                     const avatarURL = nav.dataset.avatarUrl;
                     report.avatarURL = null;
                     if (avatarURL) {
