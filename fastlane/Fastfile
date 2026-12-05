@@ -366,7 +366,8 @@ platform :ios do
       skip_screenshots: true,
       # An empty metadata folder means only the release notes below are sent.
       metadata_path: Dir.mktmpdir,
-      release_notes: NURIO_RELEASE_NOTES,
+      # deliver deletes keys from this hash, so hand it a copy.
+      release_notes: NURIO_RELEASE_NOTES.dup,
       submit_for_review: true,
       automatic_release: true,
       force: true,
