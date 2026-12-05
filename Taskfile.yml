@@ -90,6 +90,13 @@ tasks:
     cmds:
       - mise exec ruby -- ruby -S bundle exec fastlane ios beta
 
+  ios:submit:
+    desc: "Submit a Nurio TestFlight build for App Store review, auto-release on approval (task ios:submit VERSION=1.0.20)"
+    requires:
+      vars: [VERSION]
+    cmds:
+      - mise exec ruby -- ruby -S bundle exec fastlane ios submit version:{{.VERSION}}
+
   ios:release:
     desc: Build and upload the Nurio app to App Store Connect for release review
     cmds:

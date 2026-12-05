@@ -26,6 +26,11 @@ require_relative "ios_release_version"
 IOS_REQUIRED_VARIABLES = %w[APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_PRIVATE_KEY].freeze
 ANDROID_REQUIRED_VARIABLES = %w[PLAY_SERVICE_ACCOUNT_JSON_BASE64].freeze
 NURIO_PLAY_LISTING_LOCALES = %w[en-US ko-KR].freeze
+# Every store release uses the same "What's New" text (founder decision 2026-12-05).
+NURIO_RELEASE_NOTES = {
+  "ko" => "사소한 버그 수정 및 개선",
+  "en-US" => "Minor bug fixes and improvements"
+}.freeze
 
 # Credential decoding lives in a module so the memoized temp-key path survives
 # across lane, after_all, and error blocks, which do not share `self`.
@@ -193,6 +198,24 @@ def nurio_ios_crashlytics_upload_symbols
   )
 end
 
+# Newly uploaded builds take minutes to appear and then to finish processing.
+def nurio_wait_for_newest_ios_build(api_key:, version: nil, timeout: 1800, interval: 30)
+  Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: api_key)
+  app = Spaceship::ConnectAPI::App.find("com.nurio.ios")
+  UI.user_error!("Cannot find com.nurio.ios in App Store Connect") unless app
+
+  deadline = Time.now + timeout
+  loop do
+    build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: version, sort: "-uploadedDate", limit: 1).first
+    return build if build&.processing_state == "VALID"
+    UI.user_error!("Build #{build.app_version} (#{build.version}) is #{build.processing_state}") if build && build.processing_state != "PROCESSING"
+    UI.user_error!("No processed TestFlight build within #{timeout / 60} minutes") if Time.now > deadline
+
+    UI.message("Waiting for TestFlight processing (#{build ? "#{build.app_version} (#{build.version})" : 'no build yet'})...")
+    sleep(interval)
+  end
+end
+
 def nurio_ios_store_versions(api_key:)
   Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(hash: api_key)
   app = Spaceship::ConnectAPI::App.find("com.nurio.ios")
@@ -324,6 +347,33 @@ platform :ios do
     )
 
     clean_build_artifacts
+  end
+
+  desc "Submit the newest TestFlight build of version:X.Y.Z for App Store review; it goes live automatically once approved"
+  lane :submit do |options|
+    # Required: without it, a build still processing would lose to the live one.
+    version = options[:version] || UI.user_error!("Pass version:X.Y.Z (the marketing version you uploaded)")
+    api_key = nurio_asc_api_key
+    build = nurio_wait_for_newest_ios_build(api_key: api_key, version: version)
+    UI.success("Submitting Nurio iOS #{build.app_version} (#{build.version}) for App Store review")
+
+    upload_to_app_store(
+      api_key: api_key,
+      app_identifier: "com.nurio.ios",
+      app_version: build.app_version,
+      build_number: build.version,
+      skip_binary_upload: true,
+      skip_screenshots: true,
+      # An empty metadata folder means only the release notes below are sent.
+      metadata_path: Dir.mktmpdir,
+      release_notes: NURIO_RELEASE_NOTES,
+      submit_for_review: true,
+      automatic_release: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      run_precheck_before_submit: false,
+      submission_information: { add_id_info_uses_idfa: false }
+    )
   end
 
   desc "Build and upload to App Store Connect for release review (metadata untouched)"
