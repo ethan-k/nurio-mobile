@@ -7,6 +7,7 @@ import KakaoSDKAuth
 import KakaoSDKCommon
 import UIKit
 import UserNotifications
+import WebKit
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -85,6 +86,10 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         ])
 
         Hotwire.config.applicationUserAgentPrefix = "Nurio Study iOS; NurioLocalePaths/1;"
+        Hotwire.config.makeCustomWebView = { configuration in
+            StudyTabBarMessageHandler.install(in: configuration.userContentController)
+            return WKWebView(frame: .zero, configuration: configuration)
+        }
         Hotwire.config.backButtonDisplayMode = .minimal
         Hotwire.config.showDoneButtonOnModals = true
 

@@ -16,3 +16,5 @@
 "ai_tutor_call_status_ending" = "Ending the review…";
 "ai_tutor_call_status_error" = "We couldn't start the review. Tap End review and try again in a moment.";
 "ai_tutor_call_status_microphone_denied" = "Microphone access is off. Turn it on in your settings and try again.";
+
+"tab_unseen_badge" = "New";

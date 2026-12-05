@@ -12,6 +12,11 @@
 		A00000000000000000000003 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000033 /* AppEnvironment.swift */; };
 		A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000034 /* AppRouteCoordinator.swift */; };
 		A00000000000000000000005 /* StudyScopePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000035 /* StudyScopePolicy.swift */; };
+		C7C096E814FCC71840D9E0D2 /* BottomBarMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45C597386B698A09367CEA94 /* BottomBarMetrics.swift */; };
+		7ED7CA80FB4BCF99665CE344 /* TabBarScrollState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5760A5A8931F029A65700C /* TabBarScrollState.swift */; };
+		CA36E18DADC2AFE8EF05103B /* StudyTabBarReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8184D0C6C84BF769555492D3 /* StudyTabBarReport.swift */; };
+		433137664610E364A0620A14 /* StudyBottomBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3999EE32AC245439547FD69 /* StudyBottomBar.swift */; };
+		C3608AE434427B8FAE01049B /* StudyRootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDEABF5A65A983A0433F928 /* StudyRootViewController.swift */; };
 		4560C8C23E3445EC99F08785 /* LocalePath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8958BD7AB41749E09B74253B /* LocalePath.swift */; };
 		A00000000000000000000006 /* NativeAuthCallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000036 /* NativeAuthCallback.swift */; };
 		A00000000000000000000007 /* OAuthSessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000037 /* OAuthSessionCoordinator.swift */; };
@@ -23,6 +28,8 @@
 		A0000000000000000000000D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000A0 /* LaunchScreen.storyboard */; };
 		A0000000000000000000000E /* path-configuration.json in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000003F /* path-configuration.json */; };
 		A0000000000000000000000F /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = A000000000000000000000C1 /* HotwireNative */; };
+		732B75C8D2AA7BCD612D9D34 /* StudyBottomBarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D4B1AB9DF6D7B46F4FEE7B /* StudyBottomBarTests.swift */; };
+		3C7E6CFECE210B6F7BF00FF2 /* TabBarScrollStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC0C40975DDDC78B6F5CC86 /* TabBarScrollStateTests.swift */; };
 		A00000000000000000000010 /* NurioStudyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000041 /* NurioStudyTests.swift */; };
 		A00000000000000000000011 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000042 /* PrivacyInfo.xcprivacy */; };
 		A00000000000000000000012 /* SocialAuthRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000043 /* SocialAuthRoute.swift */; };
@@ -74,6 +81,11 @@
 		A00000000000000000000033 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		A00000000000000000000034 /* AppRouteCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouteCoordinator.swift; sourceTree = "<group>"; };
 		A00000000000000000000035 /* StudyScopePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyScopePolicy.swift; sourceTree = "<group>"; };
+		45C597386B698A09367CEA94 /* BottomBarMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarMetrics.swift; sourceTree = "<group>"; };
+		3F5760A5A8931F029A65700C /* TabBarScrollState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarScrollState.swift; sourceTree = "<group>"; };
+		8184D0C6C84BF769555492D3 /* StudyTabBarReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyTabBarReport.swift; sourceTree = "<group>"; };
+		E3999EE32AC245439547FD69 /* StudyBottomBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyBottomBar.swift; sourceTree = "<group>"; };
+		FEDEABF5A65A983A0433F928 /* StudyRootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyRootViewController.swift; sourceTree = "<group>"; };
 		8958BD7AB41749E09B74253B /* LocalePath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalePath.swift; sourceTree = "<group>"; };
 		A00000000000000000000036 /* NativeAuthCallback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAuthCallback.swift; sourceTree = "<group>"; };
 		A00000000000000000000037 /* OAuthSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthSessionCoordinator.swift; sourceTree = "<group>"; };
@@ -86,6 +98,8 @@
 		A0000000000000000000003E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A0000000000000000000003F /* path-configuration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "path-configuration.json"; sourceTree = SOURCE_ROOT; };
 		A00000000000000000000040 /* NurioStudyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NurioStudyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8D4B1AB9DF6D7B46F4FEE7B /* StudyBottomBarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyBottomBarTests.swift; sourceTree = "<group>"; };
+		1CC0C40975DDDC78B6F5CC86 /* TabBarScrollStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarScrollStateTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000041 /* NurioStudyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurioStudyTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000042 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A00000000000000000000043 /* SocialAuthRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialAuthRoute.swift; sourceTree = "<group>"; };
@@ -198,6 +212,11 @@
 				A00000000000000000000048 /* NativeAppleSignInCoordinator.swift */,
 				A00000000000000000000034 /* AppRouteCoordinator.swift */,
 				A00000000000000000000035 /* StudyScopePolicy.swift */,
+				45C597386B698A09367CEA94 /* BottomBarMetrics.swift */,
+				3F5760A5A8931F029A65700C /* TabBarScrollState.swift */,
+				8184D0C6C84BF769555492D3 /* StudyTabBarReport.swift */,
+				E3999EE32AC245439547FD69 /* StudyBottomBar.swift */,
+				FEDEABF5A65A983A0433F928 /* StudyRootViewController.swift */,
 				8958BD7AB41749E09B74253B /* LocalePath.swift */,
 				A00000000000000000000036 /* NativeAuthCallback.swift */,
 				A00000000000000000000037 /* OAuthSessionCoordinator.swift */,
@@ -239,6 +258,8 @@
 		A00000000000000000000066 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				B8D4B1AB9DF6D7B46F4FEE7B /* StudyBottomBarTests.swift */,
+				1CC0C40975DDDC78B6F5CC86 /* TabBarScrollStateTests.swift */,
 				A00000000000000000000041 /* NurioStudyTests.swift */,
 				AB70000000000000000000F6 /* AiTutorCallTests.swift */,
 			);
@@ -470,6 +491,11 @@
 				A00000000000000000000003 /* AppEnvironment.swift in Sources */,
 				A00000000000000000000004 /* AppRouteCoordinator.swift in Sources */,
 				A00000000000000000000005 /* StudyScopePolicy.swift in Sources */,
+				C7C096E814FCC71840D9E0D2 /* BottomBarMetrics.swift in Sources */,
+				7ED7CA80FB4BCF99665CE344 /* TabBarScrollState.swift in Sources */,
+				CA36E18DADC2AFE8EF05103B /* StudyTabBarReport.swift in Sources */,
+				433137664610E364A0620A14 /* StudyBottomBar.swift in Sources */,
+				C3608AE434427B8FAE01049B /* StudyRootViewController.swift in Sources */,
 				4560C8C23E3445EC99F08785 /* LocalePath.swift in Sources */,
 				A00000000000000000000006 /* NativeAuthCallback.swift in Sources */,
 				A00000000000000000000007 /* OAuthSessionCoordinator.swift in Sources */,
@@ -498,6 +524,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				732B75C8D2AA7BCD612D9D34 /* StudyBottomBarTests.swift in Sources */,
+				3C7E6CFECE210B6F7BF00FF2 /* TabBarScrollStateTests.swift in Sources */,
 				A00000000000000000000010 /* NurioStudyTests.swift in Sources */,
 				AB70000000000000000000B6 /* AiTutorCallTests.swift in Sources */,
 			);

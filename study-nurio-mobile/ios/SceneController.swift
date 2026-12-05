@@ -257,6 +257,8 @@ final class SceneController: UIResponder {
         return navigator
     }()
 
+    private lazy var rootViewController = StudyRootViewController(navigator: navigator)
+
     private var hasStarted = false
     private let microphoneSettingsRecoveryState = MicrophoneSettingsRecoveryState()
 
@@ -366,7 +368,7 @@ extension SceneController: UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = navigator.rootViewController
+        window.rootViewController = rootViewController
         window.makeKeyAndVisible()
         self.window = window
 
@@ -456,6 +458,9 @@ extension SceneController: UINavigationControllerDelegate {
         animated: Bool
     ) {
         navigationController.setNavigationBarHidden(true, animated: animated)
+        if navigationController === navigator.rootViewController {
+            rootViewController.mainNavigationWillShow()
+        }
         let visitable = viewController as? any Visitable
         updateIdleTimer(for: visitable?.currentVisitableURL)
     }
