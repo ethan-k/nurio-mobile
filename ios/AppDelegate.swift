@@ -152,6 +152,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         Hotwire.registerBridgeComponents([
             SignInWithOAuthComponent.self,
             RegisterDeviceTokenComponent.self,
+            BottomSheetComponent.self,
             NotificationPermissionComponent.self,
             PaymentTelemetryComponent.self,
             KeyboardInsetsComponent.self,
