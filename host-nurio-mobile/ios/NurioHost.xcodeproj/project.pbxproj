@@ -1,0 +1,427 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F5673E4842EF750F75EA56 /* HostRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F269320522228007CC6738BF /* HostRouteTests.swift */; };
+		1938722D9ABF0D68B22E752A /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = 3221A767F48B6B179DF634DA /* HotwireNative */; };
+		7675BFEC22396EE174B689DD /* HostRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D2E6EFED0EEF15D5E425BC /* HostRoute.swift */; };
+		C0D58FFD9757E2EE7C098B03 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 720DD6EB8FBD9377D4D8D387 /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A3BC71AD25617B5F7F2A5C69 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 87F2E09C063B80C18CFF8917 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7837BFF26C0E2F1245738D9;
+			remoteInfo = NurioHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		46236E94C177B8164A4115AB /* NurioHostTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NurioHostTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		50382A5BF7F602778D9D249A /* NurioHost.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NurioHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		720DD6EB8FBD9377D4D8D387 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F1D2E6EFED0EEF15D5E425BC /* HostRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostRoute.swift; sourceTree = "<group>"; };
+		F269320522228007CC6738BF /* HostRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostRouteTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D733EF43A821F0DFA5A300B3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1938722D9ABF0D68B22E752A /* HotwireNative in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		516EC3F204D930642A41D538 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				50382A5BF7F602778D9D249A /* NurioHost.app */,
+				46236E94C177B8164A4115AB /* NurioHostTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		86A347D921C76DF208CB8DA5 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				720DD6EB8FBD9377D4D8D387 /* AppDelegate.swift */,
+				F1D2E6EFED0EEF15D5E425BC /* HostRoute.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		BAFF200DD461E88D14D5C2B1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				F269320522228007CC6738BF /* HostRouteTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DC11FE6D19602BD549554F10 = {
+			isa = PBXGroup;
+			children = (
+				86A347D921C76DF208CB8DA5 /* Sources */,
+				BAFF200DD461E88D14D5C2B1 /* Tests */,
+				516EC3F204D930642A41D538 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		65B1BC477427377E4BF27867 /* NurioHostTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A93822CF7A2740F9D271CAB9 /* Build configuration list for PBXNativeTarget "NurioHostTests" */;
+			buildPhases = (
+				09C7E44566B515E7D4390588 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1B5E44097E093192F050342D /* PBXTargetDependency */,
+			);
+			name = NurioHostTests;
+			packageProductDependencies = (
+			);
+			productName = NurioHostTests;
+			productReference = 46236E94C177B8164A4115AB /* NurioHostTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A7837BFF26C0E2F1245738D9 /* NurioHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1BD02E7BCF8C70B334896C31 /* Build configuration list for PBXNativeTarget "NurioHost" */;
+			buildPhases = (
+				8ECFB2C0CC93A0CA8EE25B58 /* Sources */,
+				D733EF43A821F0DFA5A300B3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NurioHost;
+			packageProductDependencies = (
+				3221A767F48B6B179DF634DA /* HotwireNative */,
+			);
+			productName = NurioHost;
+			productReference = 50382A5BF7F602778D9D249A /* NurioHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		87F2E09C063B80C18CFF8917 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 847DFB9C5C388F15003CDEC6 /* Build configuration list for PBXProject "NurioHost" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DC11FE6D19602BD549554F10;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				37CAA5D26FD3A7D99350977C /* XCRemoteSwiftPackageReference "hotwire-native-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 516EC3F204D930642A41D538 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A7837BFF26C0E2F1245738D9 /* NurioHost */,
+				65B1BC477427377E4BF27867 /* NurioHostTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		09C7E44566B515E7D4390588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02F5673E4842EF750F75EA56 /* HostRouteTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8ECFB2C0CC93A0CA8EE25B58 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0D58FFD9757E2EE7C098B03 /* AppDelegate.swift in Sources */,
+				7675BFEC22396EE174B689DD /* HostRoute.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1B5E44097E093192F050342D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7837BFF26C0E2F1245738D9 /* NurioHost */;
+			targetProxy = A3BC71AD25617B5F7F2A5C69 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2553333D3F47909699239ADC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurio.host.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurioHost.app/NurioHost";
+			};
+			name = Debug;
+		};
+		91A414BE157838E6044AFA13 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AD76386509D3163D596B593F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nurio Host";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan guest tickets to check people in at your event.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurio.host;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B452E4DD3E6C0FFA2B749428 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B95B8AEDC8A59E3837303E2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = "Nurio Host";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan guest tickets to check people in at your event.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurio.host;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E502F5039C80ADD0D0F41773 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurio.host.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurioHost.app/NurioHost";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1BD02E7BCF8C70B334896C31 /* Build configuration list for PBXNativeTarget "NurioHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B95B8AEDC8A59E3837303E2A /* Debug */,
+				AD76386509D3163D596B593F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		847DFB9C5C388F15003CDEC6 /* Build configuration list for PBXProject "NurioHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B452E4DD3E6C0FFA2B749428 /* Debug */,
+				91A414BE157838E6044AFA13 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A93822CF7A2740F9D271CAB9 /* Build configuration list for PBXNativeTarget "NurioHostTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2553333D3F47909699239ADC /* Debug */,
+				E502F5039C80ADD0D0F41773 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		37CAA5D26FD3A7D99350977C /* XCRemoteSwiftPackageReference "hotwire-native-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hotwired/hotwire-native-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.2.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3221A767F48B6B179DF634DA /* HotwireNative */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 37CAA5D26FD3A7D99350977C /* XCRemoteSwiftPackageReference "hotwire-native-ios" */;
+			productName = HotwireNative;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 87F2E09C063B80C18CFF8917 /* Project object */;
+}

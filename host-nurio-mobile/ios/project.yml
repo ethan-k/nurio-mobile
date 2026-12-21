@@ -1,0 +1,39 @@
+name: NurioHost
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  HotwireNative:
+    url: https://github.com/hotwired/hotwire-native-ios.git
+    exactVersion: 1.2.2
+settings:
+  GENERATE_INFOPLIST_FILE: YES
+  SWIFT_VERSION: "5.0"
+targets:
+  NurioHost:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nurio.host
+      INFOPLIST_KEY_CFBundleDisplayName: Nurio Host
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_NSCameraUsageDescription: Scan guest tickets to check people in at your event.
+    dependencies:
+      - package: HotwireNative
+  NurioHostTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.nurio.host.tests
+    dependencies:
+      - target: NurioHost
+schemes:
+  NurioHost:
+    build:
+      targets:
+        NurioHost: all
+    test:
+      targets: [NurioHostTests]
