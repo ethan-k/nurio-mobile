@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">누리오 파트너</string>
+    <string name="scan">QR 코드 스캔</string>
+    <string name="invalid_code">누리오 파트너 초대 또는 할인 QR 코드를 스캔해 주세요.</string>
+    <string name="scanner_failed">스캐너를 열 수 없어요. Google Play 서비스를 확인하고 다시 시도해 주세요.</string>
+    <string name="saved">보고서를 저장했어요.</string>
+    <string name="save_failed">보고서를 저장하지 못했어요. 접근 권한을 확인하고 다시 시도해 주세요.</string>
+</resources>
