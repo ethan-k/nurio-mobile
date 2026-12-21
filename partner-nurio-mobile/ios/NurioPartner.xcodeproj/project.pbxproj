@@ -1,0 +1,510 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1869C95DC7E5823FDC9A1236 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9806637BFB3A3A47948319CA /* AppDelegate.swift */; };
+		26D13ED7C7627E45435997E2 /* ReportDownload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B3A4E829236B03D5419DD85 /* ReportDownload.swift */; };
+		388FA825D7690E7BA9FB0049 /* PartnerContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0187334D699E7F4EC9B8DF0 /* PartnerContainer.swift */; };
+		40337E904E305144D8FDCC08 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D708E16AE5F1ECF0BB46C19A /* Localizable.strings */; };
+		7427BF4983E40EFF9F8A9B70 /* PartnerSceneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2EC52729C7C0B2AD11C02A6 /* PartnerSceneTests.swift */; };
+		8370950D33966E46864F1ACC /* PartnerRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6051249E1DAFC3E0001155 /* PartnerRouteTests.swift */; };
+		8B428C655BBF08B04D034C4E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 543D0D62908E58DEFF94482A /* Assets.xcassets */; };
+		D2C866D8CF9BCB289545FFD3 /* PartnerRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735A2ADEEC003DDD3E2D296A /* PartnerRoute.swift */; };
+		D7B0338951E16291A6957B84 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 51FCAD8A2D79778174818342 /* InfoPlist.strings */; };
+		F0CAE532442F8C181523DACC /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = E2047D539D0BE3E8B99841E8 /* HotwireNative */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2BF636B3559F1A7E7D98D071 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 049F665C92542360AC101BC9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D29A732540ADFB320EA8902D;
+			remoteInfo = NurioPartner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		543D0D62908E58DEFF94482A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6A5A4DA4D7EF8095C10EF9C6 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		735A2ADEEC003DDD3E2D296A /* PartnerRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerRoute.swift; sourceTree = "<group>"; };
+		8B3A4E829236B03D5419DD85 /* ReportDownload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportDownload.swift; sourceTree = "<group>"; };
+		8DA8E44524F71037D275921A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9806637BFB3A3A47948319CA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B0966277CFCAE8DE710617F7 /* NurioPartner.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NurioPartner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2EC52729C7C0B2AD11C02A6 /* PartnerSceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerSceneTests.swift; sourceTree = "<group>"; };
+		C2FD926AC3C0211B63B39BC5 /* NurioPartnerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NurioPartnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB0F71A4DB7283F2CC8CA519 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E0187334D699E7F4EC9B8DF0 /* PartnerContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerContainer.swift; sourceTree = "<group>"; };
+		FA4C07A3891D4707C254019F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		FA6051249E1DAFC3E0001155 /* PartnerRouteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartnerRouteTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		15C48CBE1090D99ADAD8BAF7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0CAE532442F8C181523DACC /* HotwireNative in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		29286E6C024894DBF0E48B5C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				9806637BFB3A3A47948319CA /* AppDelegate.swift */,
+				E0187334D699E7F4EC9B8DF0 /* PartnerContainer.swift */,
+				735A2ADEEC003DDD3E2D296A /* PartnerRoute.swift */,
+				8B3A4E829236B03D5419DD85 /* ReportDownload.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		6E3C12D9193AC2AB95EF4F5A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FA6051249E1DAFC3E0001155 /* PartnerRouteTests.swift */,
+				B2EC52729C7C0B2AD11C02A6 /* PartnerSceneTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		ADB0670CD6569913227B216D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				543D0D62908E58DEFF94482A /* Assets.xcassets */,
+				51FCAD8A2D79778174818342 /* InfoPlist.strings */,
+				D708E16AE5F1ECF0BB46C19A /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B0B375F5EAD90A67F6D953E1 = {
+			isa = PBXGroup;
+			children = (
+				ADB0670CD6569913227B216D /* Resources */,
+				29286E6C024894DBF0E48B5C /* Sources */,
+				6E3C12D9193AC2AB95EF4F5A /* Tests */,
+				EBB1A7444386B6B3C23DE964 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EBB1A7444386B6B3C23DE964 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B0966277CFCAE8DE710617F7 /* NurioPartner.app */,
+				C2FD926AC3C0211B63B39BC5 /* NurioPartnerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D29A732540ADFB320EA8902D /* NurioPartner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 214228B6C1C2E5920DA2DE17 /* Build configuration list for PBXNativeTarget "NurioPartner" */;
+			buildPhases = (
+				4DCE1FF217B681F3A0A38E76 /* Sources */,
+				A9780F5D6186C1E2B3BD4890 /* Resources */,
+				15C48CBE1090D99ADAD8BAF7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NurioPartner;
+			packageProductDependencies = (
+				E2047D539D0BE3E8B99841E8 /* HotwireNative */,
+			);
+			productName = NurioPartner;
+			productReference = B0966277CFCAE8DE710617F7 /* NurioPartner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FE91E44CDEF056B984E45DD0 /* NurioPartnerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE20AF92D0570BE67CB80DDC /* Build configuration list for PBXNativeTarget "NurioPartnerTests" */;
+			buildPhases = (
+				754A99C155FDA82A2B516407 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				46A613B6138B1ABD7199C194 /* PBXTargetDependency */,
+			);
+			name = NurioPartnerTests;
+			packageProductDependencies = (
+			);
+			productName = NurioPartnerTests;
+			productReference = C2FD926AC3C0211B63B39BC5 /* NurioPartnerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		049F665C92542360AC101BC9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D29A732540ADFB320EA8902D = {
+						DevelopmentTeam = M83USWXB66;
+					};
+					FE91E44CDEF056B984E45DD0 = {
+						DevelopmentTeam = M83USWXB66;
+					};
+				};
+			};
+			buildConfigurationList = 399526B54C766A08044DE64A /* Build configuration list for PBXProject "NurioPartner" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ko,
+			);
+			mainGroup = B0B375F5EAD90A67F6D953E1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				58D8620EBE6D722BCC3C036E /* XCRemoteSwiftPackageReference "hotwire-native-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EBB1A7444386B6B3C23DE964 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D29A732540ADFB320EA8902D /* NurioPartner */,
+				FE91E44CDEF056B984E45DD0 /* NurioPartnerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A9780F5D6186C1E2B3BD4890 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B428C655BBF08B04D034C4E /* Assets.xcassets in Resources */,
+				D7B0338951E16291A6957B84 /* InfoPlist.strings in Resources */,
+				40337E904E305144D8FDCC08 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4DCE1FF217B681F3A0A38E76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1869C95DC7E5823FDC9A1236 /* AppDelegate.swift in Sources */,
+				388FA825D7690E7BA9FB0049 /* PartnerContainer.swift in Sources */,
+				D2C866D8CF9BCB289545FFD3 /* PartnerRoute.swift in Sources */,
+				26D13ED7C7627E45435997E2 /* ReportDownload.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		754A99C155FDA82A2B516407 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8370950D33966E46864F1ACC /* PartnerRouteTests.swift in Sources */,
+				7427BF4983E40EFF9F8A9B70 /* PartnerSceneTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		46A613B6138B1ABD7199C194 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D29A732540ADFB320EA8902D /* NurioPartner */;
+			targetProxy = 2BF636B3559F1A7E7D98D071 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		51FCAD8A2D79778174818342 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				8DA8E44524F71037D275921A /* en */,
+				6A5A4DA4D7EF8095C10EF9C6 /* ko */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		D708E16AE5F1ECF0BB46C19A /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				FA4C07A3891D4707C254019F /* en */,
+				CB0F71A4DB7283F2CC8CA519 /* ko */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		22B97C738CA189DC93B8245B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nurio Partner";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a partner invitation or member discount QR code.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kr.nurio.partner.mobile.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		38A5C4B0385327F71C7B12BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = M83USWXB66;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		511F3CDC7CC21F430023D925 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nurio Partner";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan a partner invitation or member discount QR code.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kr.nurio.partner.mobile.ios;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7296951CAA504CF03A4232E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kr.nurio.partner.mobile.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurioPartner.app/NurioPartner";
+			};
+			name = Release;
+		};
+		941565CED106AE958E24836E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kr.nurio.partner.mobile.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurioPartner.app/NurioPartner";
+			};
+			name = Debug;
+		};
+		F628764070D60F28920BBD88 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = M83USWXB66;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		214228B6C1C2E5920DA2DE17 /* Build configuration list for PBXNativeTarget "NurioPartner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				511F3CDC7CC21F430023D925 /* Debug */,
+				22B97C738CA189DC93B8245B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		399526B54C766A08044DE64A /* Build configuration list for PBXProject "NurioPartner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38A5C4B0385327F71C7B12BC /* Debug */,
+				F628764070D60F28920BBD88 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE20AF92D0570BE67CB80DDC /* Build configuration list for PBXNativeTarget "NurioPartnerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				941565CED106AE958E24836E /* Debug */,
+				7296951CAA504CF03A4232E4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		58D8620EBE6D722BCC3C036E /* XCRemoteSwiftPackageReference "hotwire-native-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hotwired/hotwire-native-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.2.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E2047D539D0BE3E8B99841E8 /* HotwireNative */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 58D8620EBE6D722BCC3C036E /* XCRemoteSwiftPackageReference "hotwire-native-ios" */;
+			productName = HotwireNative;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 049F665C92542360AC101BC9 /* Project object */;
+}
