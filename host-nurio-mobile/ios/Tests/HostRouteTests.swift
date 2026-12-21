@@ -5,7 +5,8 @@ import XCTest
 final class HostRouteTests: XCTestCase {
   func testOnlyHostAndLoginRoutesStayInside() {
     for path in [
-      "/signup", "/hosts/events", "/events/1", "/hosts/dashboard", "/ko/hosts/events/51/edit",
+      "/auth/login", "/auth/logout", "/signup", "/hosts/events", "/events/1", "/hosts/dashboard",
+      "/ko/hosts/events/51/edit",
       "/en/events/51/manage/games", "/login?return_to=/hosts/events",
     ] {
       XCTAssertTrue(HostRoute.accepts(URL(string: "https://nurio.kr" + path)!), path)

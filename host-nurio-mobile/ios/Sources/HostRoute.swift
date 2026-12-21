@@ -10,7 +10,7 @@ enum HostRoute {
     else { return false }
     return parts.percentEncodedPath.wholeMatch(
       of:
-        #/\/(?:en\/|ko\/)?(?:hosts\/(?:dashboard|events(?:\/[A-Za-z0-9_-]+)*)|events\/(?:new|[0-9]+(?:\/[A-Za-z0-9_-]+)*)|login|signup|logout)\/?/#
+        #/\/(?:en\/|ko\/)?(?:hosts\/(?:dashboard|events(?:\/[A-Za-z0-9_-]+)*)|events\/(?:new|[0-9]+(?:\/[A-Za-z0-9_-]+)*)|auth\/(?:login|logout)|login|signup|logout)\/?/#
     ) != nil
   }
 }
