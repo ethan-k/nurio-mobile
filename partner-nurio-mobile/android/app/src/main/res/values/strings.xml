@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Nurio Partner</string>
+    <string name="scan">Scan QR code</string>
+    <string name="invalid_code">Scan a Nurio partner invitation or discount code.</string>
+    <string name="scanner_failed">Scanner unavailable. Check Google Play services and try again.</string>
+    <string name="saved">Report saved.</string>
+    <string name="save_failed">Could not save this report. Check your access and try again.</string>
+</resources>
