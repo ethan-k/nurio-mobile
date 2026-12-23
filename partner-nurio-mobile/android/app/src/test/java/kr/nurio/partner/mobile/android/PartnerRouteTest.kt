@@ -8,6 +8,16 @@ class PartnerRouteTest {
     private val host = "https://partner.nurio.kr"
 
     @Test
+    fun scannerSupportsLocalizedSignedCodes() {
+        assertTrue(PartnerRoute.scan("$host/activate?lang=ko&token=x"))
+        assertTrue(PartnerRoute.scan("$host/scan?token=abc%2BZ%2F%3D&lang=en"))
+        for (query in
+            listOf("token=x&lang=ja", "lang=en&token=x&lang=ko", "token=%0A", "token=x&")) {
+            assertFalse(query, PartnerRoute.scan("$host/scan?$query"))
+        }
+    }
+
+    @Test
     fun scannerAcceptsOnlyPartnerTokens() {
         for (path in listOf("/activate", "/scan")) {
             assertTrue(PartnerRoute.scan("$host$path?token=q_tp9--dJ0"))
@@ -20,7 +30,7 @@ class PartnerRouteTest {
                     "$host/admin/..",
                 )
                 .forEach { assertFalse(it, PartnerRoute.scan("$it$path?token=abcd")) }
-            listOf("", "?token=", "?token=1&token=2", "?token[]=2", "?token=xx#abc", "?token=a%2Fb")
+            listOf("", "?token=", "?token=1&token=2", "?token[]=2", "?token=xx#abc", "?token=a%26b")
                 .forEach { assertFalse(it, PartnerRoute.scan("$host$path$it")) }
         }
         assertFalse(PartnerRoute.scan("$host/report.csv?token=abcd"))
