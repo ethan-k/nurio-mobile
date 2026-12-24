@@ -58,6 +58,7 @@
 		B000000000000000000000002 /* RegisterDeviceTokenComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000032 /* RegisterDeviceTokenComponent.swift */; };
 		B000000000000000000000003 /* CheckoutColdBootWebViewPolicyDecisionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000033 /* CheckoutColdBootWebViewPolicyDecisionHandler.swift */; };
 		94C9C46E22EF48A987BF1191 /* BottomSheetComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C9C46E22EF48A987BF1192 /* BottomSheetComponent.swift */; };
+		67948CB5AA973BA936BA1191 /* VenueMapComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67948CB5AA973BA936BA1192 /* VenueMapComponent.swift */; };
 		B000000000000000000000005 /* NotificationPermissionComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000035 /* NotificationPermissionComponent.swift */; };
 		B000000000000000000000006 /* NotificationPermissionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B000000000000000000000036 /* NotificationPermissionStatus.swift */; };
 		C00000000000000000000005 /* KakaoSDKCommon in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000002 /* KakaoSDKCommon */; };
@@ -164,6 +165,7 @@
 		B000000000000000000000032 /* RegisterDeviceTokenComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterDeviceTokenComponent.swift; sourceTree = "<group>"; };
 		B000000000000000000000033 /* CheckoutColdBootWebViewPolicyDecisionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckoutColdBootWebViewPolicyDecisionHandler.swift; sourceTree = "<group>"; };
 		94C9C46E22EF48A987BF1192 /* BottomSheetComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomSheetComponent.swift; sourceTree = "<group>"; };
+		67948CB5AA973BA936BA1192 /* VenueMapComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueMapComponent.swift; sourceTree = "<group>"; };
 		B000000000000000000000035 /* NotificationPermissionComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermissionComponent.swift; sourceTree = "<group>"; };
 		B000000000000000000000036 /* NotificationPermissionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPermissionStatus.swift; sourceTree = "<group>"; };
 		B13B30662E7E5B0EE85C98FD /* LiveActivityTokenStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityTokenStore.swift; sourceTree = "<group>"; };
@@ -345,6 +347,7 @@
 				A0000000000000000000003B /* SignInWithOAuthComponent.swift */,
 				B000000000000000000000032 /* RegisterDeviceTokenComponent.swift */,
 				94C9C46E22EF48A987BF1192 /* BottomSheetComponent.swift */,
+				67948CB5AA973BA936BA1192 /* VenueMapComponent.swift */,
 				B000000000000000000000035 /* NotificationPermissionComponent.swift */,
 				B000000000000000000000036 /* NotificationPermissionStatus.swift */,
 				F30000000000000000000032 /* PaymentTelemetryComponent.swift */,
@@ -630,6 +633,7 @@
 				F30000000000000000000002 /* PaymentTelemetryComponent.swift in Sources */,
 				D40000000000000000000001 /* KeyboardInsetsComponent.swift in Sources */,
 				94C9C46E22EF48A987BF1191 /* BottomSheetComponent.swift in Sources */,
+				67948CB5AA973BA936BA1191 /* VenueMapComponent.swift in Sources */,
 				B000000000000000000000005 /* NotificationPermissionComponent.swift in Sources */,
 				B000000000000000000000006 /* NotificationPermissionStatus.swift in Sources */,
 				8D2F1187057D06DE2EA896BE /* EventGroupAttributes.swift in Sources */,

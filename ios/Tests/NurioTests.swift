@@ -1,10 +1,61 @@
 import XCTest
+import MapKit
 import HotwireNative
 import WebKit
 import SwiftUI
 @testable import Nurio
 
 final class NurioTests: XCTestCase {
+    func testVenueMapRejectsInvalidPinsAndStartsInTheSelectedRegion() throws {
+        let request = try JSONDecoder().decode(VenueMapRequest.self, from: Data(
+            #"{"region":"seoul","latitude":91,"longitude":127,"language":"ko","name":"Cafe"}"#.utf8))
+        XCTAssertNil(request.pin)
+        XCTAssertEqual(request.center.latitude, 37.5665, accuracy: 0.001)
+    }
+
+    func testSavedVenuePinTakesPrecedenceOverTheDefaultCity() throws {
+        let request = try JSONDecoder().decode(VenueMapRequest.self, from: Data(
+            #"{"latitude":36.351,"longitude":127.389,"language":"en","name":"Cafe"}"#.utf8))
+        XCTAssertEqual(request.pin?.latitude, 36.351)
+        XCTAssertEqual(request.center.longitude, 127.389)
+    }
+
+    @MainActor
+    func testVenueMapKeepsItsContentInsidePortraitAndLandscapeInsets() throws {
+        let request = try JSONDecoder().decode(VenueMapRequest.self, from: Data(
+            #"{"latitude":36.351,"longitude":127.389,"language":"en","name":"Cafe"}"#.utf8))
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 844, height: 844))
+        let host = UIViewController()
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+        for picking in [true, false] {
+            let controller = VenueMapController(request: request, picking: picking) { _ in }
+            host.addChild(controller)
+            let view = try XCTUnwrap(controller.view)
+            host.view.addSubview(view)
+            controller.didMove(toParent: host)
+            controller.additionalSafeAreaInsets = UIEdgeInsets(top: 44, left: 24, bottom: 34, right: 24)
+            let stack = try XCTUnwrap(view.subviews.compactMap { $0 as? UIStackView }.first)
+            let map = try XCTUnwrap(stack.arrangedSubviews.compactMap { $0 as? MKMapView }.first)
+            XCTAssertEqual(map.annotations.count, 1)
+            XCTAssertEqual(controller.navigationItem.rightBarButtonItem != nil, picking)
+            XCTAssertEqual(stack.arrangedSubviews.contains { $0 is UISearchBar }, picking)
+            for size in [CGSize(width: 390, height: 844), CGSize(width: 844, height: 390)] {
+                view.frame = CGRect(origin: .zero, size: size)
+                window.layoutIfNeeded()
+                view.setNeedsLayout()
+                view.layoutIfNeeded()
+                XCTAssertGreaterThan(view.safeAreaInsets.bottom, 0)
+                XCTAssertGreaterThan(map.bounds.height, 0)
+                XCTAssertTrue(view.safeAreaLayoutGuide.layoutFrame.contains(stack.frame))
+            }
+        }
+    }
+
     func testLocalePathStripsOnlyTheFirstLocaleSegment() {
         let cases = [
             ("/ko/events", "/events"),

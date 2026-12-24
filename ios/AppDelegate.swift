@@ -153,6 +153,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
             SignInWithOAuthComponent.self,
             RegisterDeviceTokenComponent.self,
             BottomSheetComponent.self,
+            VenueMapComponent.self,
             NotificationPermissionComponent.self,
             PaymentTelemetryComponent.self,
             KeyboardInsetsComponent.self,
