@@ -59,8 +59,8 @@ final class LiveActivityTokenStoreTests: XCTestCase {
         XCTAssertEqual(body["fcmToken"] as? String, "fcm-abc")
         let tokens = try XCTUnwrap(body["tokens"] as? [NSDictionary])
         XCTAssertEqual(tokens, [
-            ["kind": "push_to_start", "token": "dead"],
-            ["kind": "activity", "token": "beef", "eventId": 123],
+            ["kind": "push_to_start", "token": "dead", "countdown": true],
+            ["kind": "activity", "token": "beef", "eventId": 123, "countdown": false],
         ])
     }
 
@@ -69,7 +69,7 @@ final class LiveActivityTokenStoreTests: XCTestCase {
 
         let payload = makeStore().payload(fcmToken: nil)
 
-        XCTAssertEqual(payload.tokens, [.init(kind: "activity", token: "01", eventId: 7)])
+        XCTAssertEqual(payload.tokens, [.init(kind: "activity", token: "01", eventId: 7, countdown: false)])
     }
 
     func testShouldDropTokensOfEndedActivities() {
@@ -81,7 +81,7 @@ final class LiveActivityTokenStoreTests: XCTestCase {
         store.removeActivity(id: "a")
         store.retainActivities(ids: ["b"])
 
-        XCTAssertEqual(store.payload(fcmToken: nil).tokens, [.init(kind: "activity", token: "02", eventId: 2)])
+        XCTAssertEqual(store.payload(fcmToken: nil).tokens, [.init(kind: "activity", token: "02", eventId: 2, countdown: false)])
     }
 
     func testShouldNotifyOnlyWhenATokenActuallyChanges() {

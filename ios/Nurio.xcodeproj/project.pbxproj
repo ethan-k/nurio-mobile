@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EC0200000000000000000001 /* EventCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0100000000000000000001 /* EventCountdown.swift */; };
+		EC0200000000000000000002 /* EventCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0100000000000000000001 /* EventCountdown.swift */; };
+		EC0200000000000000000003 /* EventCountdownViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0100000000000000000002 /* EventCountdownViews.swift */; };
+		EC0200000000000000000004 /* EventCountdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0100000000000000000003 /* EventCountdownTests.swift */; };
 		018AD9311E132F63B8D3252B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9938B3F47F0E5122605C46CA /* SwiftUI.framework */; };
 		13BD5D758FAC3011306FC574 /* LiveActivityTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13B30662E7E5B0EE85C98FD /* LiveActivityTokenStore.swift */; };
 		2F0143DBFF296D727B34D211 /* NurioLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F6EFFCE5EE2F172F0EEB8FFF /* NurioLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -118,6 +122,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		EC0100000000000000000001 /* EventCountdown.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventCountdown.swift; sourceTree = "<group>"; };
+		EC0100000000000000000002 /* EventCountdownViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventCountdownViews.swift; sourceTree = "<group>"; };
+		EC0100000000000000000003 /* EventCountdownTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventCountdownTests.swift; sourceTree = "<group>"; };
 		0826D68B7EE68C13054AAAED /* LiveActivityTokenStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityTokenStoreTests.swift; sourceTree = "<group>"; };
 		0D80AD86AACC6A9B24C5087D /* EventGroupAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventGroupAttributes.swift; sourceTree = "<group>"; };
 		23D613926A5B333A1602BE8C /* EventGroupActivityPruning.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventGroupActivityPruning.swift; sourceTree = "<group>"; };
@@ -242,6 +249,7 @@
 				C4707EF1FBE89A0EC56BC4A9 /* Info.plist */,
 				8413F722D55177C912990053 /* NurioLiveActivityBundle.swift */,
 				CD15B48C3457FAA047F58E1F /* EventGroupLiveActivityWidget.swift */,
+				EC0100000000000000000002 /* EventCountdownViews.swift */,
 			);
 			name = NurioLiveActivity;
 			path = NurioLiveActivity;
@@ -251,6 +259,7 @@
 			isa = PBXGroup;
 			children = (
 				0D80AD86AACC6A9B24C5087D /* EventGroupAttributes.swift */,
+				EC0100000000000000000001 /* EventCountdown.swift */,
 				B13B30662E7E5B0EE85C98FD /* LiveActivityTokenStore.swift */,
 				23D613926A5B333A1602BE8C /* EventGroupActivityPruning.swift */,
 				F62CE0AD7B7B3ABFEA64603B /* EventGroupSyncRequest.swift */,
@@ -372,6 +381,7 @@
 				F20000000000000000000031 /* SceneStartupCoordinatorTests.swift */,
 				F80000000000000000000031 /* NotificationPermissionStatusTests.swift */,
 				0826D68B7EE68C13054AAAED /* LiveActivityTokenStoreTests.swift */,
+				EC0100000000000000000003 /* EventCountdownTests.swift */,
 				F90000000000000000000032 /* MicrophoneCapturePolicyTests.swift */,
 			);
 			path = Tests;
@@ -595,6 +605,8 @@
 				974B3434305DC85141E1337B /* NurioLiveActivityBundle.swift in Sources */,
 				37223C6929F85D22248053E8 /* EventGroupLiveActivityWidget.swift in Sources */,
 				553F38203EA4B77E84D4A3F3 /* EventGroupAttributes.swift in Sources */,
+				EC0200000000000000000002 /* EventCountdown.swift in Sources */,
+				EC0200000000000000000003 /* EventCountdownViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -637,6 +649,7 @@
 				B000000000000000000000005 /* NotificationPermissionComponent.swift in Sources */,
 				B000000000000000000000006 /* NotificationPermissionStatus.swift in Sources */,
 				8D2F1187057D06DE2EA896BE /* EventGroupAttributes.swift in Sources */,
+				EC0200000000000000000001 /* EventCountdown.swift in Sources */,
 				13BD5D758FAC3011306FC574 /* LiveActivityTokenStore.swift in Sources */,
 				D5F16E60A41878FDA6C64305 /* EventGroupActivityPruning.swift in Sources */,
 				AFB293F56DF8F32A5F55F755 /* EventGroupSyncRequest.swift in Sources */,
@@ -662,6 +675,7 @@
 				F20000000000000000000001 /* SceneStartupCoordinatorTests.swift in Sources */,
 				F80000000000000000000001 /* NotificationPermissionStatusTests.swift in Sources */,
 				AA8DFD8012AD9BD3F3E31160 /* LiveActivityTokenStoreTests.swift in Sources */,
+				EC0200000000000000000004 /* EventCountdownTests.swift in Sources */,
 				F90000000000000000000002 /* MicrophoneCapturePolicyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

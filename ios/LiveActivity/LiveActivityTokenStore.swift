@@ -20,12 +20,15 @@ struct LiveActivityTokenPayload: Encodable, Equatable {
         let kind: String
         let token: String
         let eventId: Int?
+        /// Push-to-start: this app can draw a countdown. Activity: it is a countdown.
+        let countdown: Bool
 
         func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(kind, forKey: .kind)
             try container.encode(token, forKey: .token)
             try container.encodeIfPresent(eventId, forKey: .eventId)
+            try container.encode(countdown, forKey: .countdown)
         }
     }
 
@@ -54,6 +57,8 @@ final class LiveActivityTokenStore {
     private struct ActivityToken: Codable, Equatable {
         let token: String
         let eventId: Int
+        /// Missing in entries saved by app versions without a countdown.
+        var isCountdown: Bool?
     }
 
     private static let pushToStartKey = "liveActivity.pushToStartToken"
@@ -75,9 +80,9 @@ final class LiveActivityTokenStore {
         notifyChange()
     }
 
-    func updateActivityToken(_ token: Data, activityId: String, eventId: Int) {
+    func updateActivityToken(_ token: Data, activityId: String, eventId: Int, isCountdown: Bool = false) {
         var tokens = activityTokens()
-        let entry = ActivityToken(token: token.lowercaseHexString, eventId: eventId)
+        let entry = ActivityToken(token: token.lowercaseHexString, eventId: eventId, isCountdown: isCountdown)
         guard tokens[activityId] != entry else { return }
 
         tokens[activityId] = entry
@@ -103,12 +108,19 @@ final class LiveActivityTokenStore {
     func payload(fcmToken: String?) -> LiveActivityTokenPayload {
         var entries: [LiveActivityTokenPayload.Entry] = []
         if let pushToStart = defaults.string(forKey: Self.pushToStartKey), !pushToStart.isEmpty {
-            entries.append(.init(kind: LiveActivityTokenPayload.Entry.pushToStartKind, token: pushToStart, eventId: nil))
+            entries.append(.init(kind: LiveActivityTokenPayload.Entry.pushToStartKind, token: pushToStart, eventId: nil, countdown: true))
         }
 
         let activityEntries = activityTokens()
             .sorted { $0.key < $1.key }
-            .map { LiveActivityTokenPayload.Entry(kind: LiveActivityTokenPayload.Entry.activityKind, token: $0.value.token, eventId: $0.value.eventId) }
+            .map {
+                LiveActivityTokenPayload.Entry(
+                    kind: LiveActivityTokenPayload.Entry.activityKind,
+                    token: $0.value.token,
+                    eventId: $0.value.eventId,
+                    countdown: $0.value.isCountdown ?? false
+                )
+            }
         entries.append(contentsOf: activityEntries)
 
         let normalizedFcmToken = (fcmToken?.isEmpty ?? true) ? nil : fcmToken

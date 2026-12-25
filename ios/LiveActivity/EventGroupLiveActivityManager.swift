@@ -7,8 +7,9 @@ private let liveActivityLogger = Logger(
     category: "live-activity"
 )
 
-/// Owns the event-group Live Activities: starts, updates and ends them for the
-/// My Group page, and records every push token so the server can drive them.
+/// Owns the meetup Live Activities: starts, updates and ends the group for the
+/// My Group page, and records every push token so the server can drive them. The
+/// countdown before a meetup is only ever started by the server.
 @available(iOS 16.2, *)
 @MainActor
 final class EventGroupLiveActivityManager {
@@ -34,13 +35,14 @@ final class EventGroupLiveActivityManager {
 
         let activities = Activity<EventGroupAttributes>.activities
         tokenStore.retainActivities(ids: Set(activities.map(\.id)))
-        Task { await self.endActivities(withIds: EventGroupActivityPruning.idsToEnd(Self.snapshots(), now: Date())) }
+        Task { await self.prune() }
 
         activities.forEach(observe)
 
         Task {
             for await activity in Activity<EventGroupAttributes>.activityUpdates {
                 self.observe(activity)
+                await self.prune()
             }
         }
 
@@ -57,19 +59,17 @@ final class EventGroupLiveActivityManager {
         guard activitiesEnabled else { return }
 
         let snapshots = Self.snapshots()
-        let matchingIds = snapshots.filter { $0.eventId == request.eventId }.map(\.id)
-
-        guard request.wantsActivity(now: Date()) else {
-            await endActivities(withIds: matchingIds)
-            return
-        }
+        let showsGroup = request.wantsActivity(now: Date())
+        await endActivities(withIds: EventGroupActivityPruning.idsToEnd(
+            syncing: request.eventId, showsGroup: showsGroup, in: snapshots
+        ))
+        guard showsGroup else { return }
 
         let state = EventGroupAttributes.ContentState(groupName: request.groupName, topic: request.topic)
         let content = ActivityContent(state: state, staleDate: request.endsAtDate)
 
         if let survivor = EventGroupActivityPruning.survivor(for: request.eventId, in: snapshots),
            let activity = Self.activity(withId: survivor.id) {
-            await endActivities(withIds: matchingIds.filter { $0 != survivor.id })
             await activity.update(content)
             return
         }
@@ -91,10 +91,11 @@ final class EventGroupLiveActivityManager {
 
         let activityId = activity.id
         let eventId = activity.attributes.eventId
+        let isCountdown = activity.content.state.countdown != nil
 
         Task {
             for await token in activity.pushTokenUpdates {
-                self.tokenStore.updateActivityToken(token, activityId: activityId, eventId: eventId)
+                self.tokenStore.updateActivityToken(token, activityId: activityId, eventId: eventId, isCountdown: isCountdown)
             }
         }
 
@@ -104,6 +105,10 @@ final class EventGroupLiveActivityManager {
                 self.observedActivityIds.remove(activityId)
             }
         }
+    }
+
+    private func prune() async {
+        await endActivities(withIds: EventGroupActivityPruning.idsToEnd(Self.snapshots(), now: Date()))
     }
 
     private func endActivities(withIds ids: [String]) async {
@@ -128,7 +133,8 @@ final class EventGroupLiveActivityManager {
                     id: activity.id,
                     eventId: activity.attributes.eventId,
                     staleDate: activity.content.staleDate,
-                    order: index
+                    order: index,
+                    isCountdown: activity.content.state.countdown != nil
                 )
             }
     }
