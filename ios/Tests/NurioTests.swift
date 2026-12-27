@@ -107,6 +107,8 @@ final class NurioTests: XCTestCase {
             "/clubs/seoul/chat",
             "/clubs/seoul/plans/9/chat",
             "/korean-program/cohorts/3/chat",
+            "/events/12/participant_summary/play",
+            "/events/12/participant_summary/play/taboo_duel?lang=ko",
             "/new",
             "/edit",
             "/settings",
@@ -292,7 +294,7 @@ final class NurioTests: XCTestCase {
         }
     }
 
-    func testChatScreensDisablePullToRefreshOnTheDefaultStack() throws {
+    func testChatAndGameScreensDisablePullToRefreshOnTheDefaultStack() throws {
         let configurationURL = try XCTUnwrap(
             Bundle(for: AppDelegate.self).url(forResource: AppEnvironment.pathConfigurationResourceName, withExtension: "json")
         )
@@ -315,7 +317,7 @@ final class NurioTests: XCTestCase {
             return merged
         }
 
-        let chatPaths = [
+        let fixedPaths = [
             "/chat",
             "/chat?lang=ko",
             "/events/34/chat",
@@ -324,14 +326,17 @@ final class NurioTests: XCTestCase {
             "/clubs/seoul-runners/chat",
             "/clubs/seoul-runners/plans/9/chat",
             "/korean-program/cohorts/3/chat",
+            "/events/34/participant_summary/play",
+            "/events/34/participant_summary/play?keep_in_touch=1",
+            "/events/34/participant_summary/play/taboo_duel?lang=ko",
         ]
-        for path in chatPaths {
-            let chat = try properties(for: path)
-            XCTAssertEqual(chat["pull_to_refresh_enabled"] as? Bool, false, path)
-            XCTAssertEqual(chat["context"] as? String, "default", path)
+        for path in fixedPaths {
+            let screen = try properties(for: path)
+            XCTAssertEqual(screen["pull_to_refresh_enabled"] as? Bool, false, path)
+            XCTAssertEqual(screen["context"] as? String, "default", path)
         }
 
-        for path in [ "/events", "/events/34", "/chatbot", "/clubs/seoul-runners" ] {
+        for path in [ "/events", "/events/34", "/chatbot", "/clubs/seoul-runners", "/events/34/participant_summary/games" ] {
             XCTAssertEqual(try properties(for: path)["pull_to_refresh_enabled"] as? Bool, true, path)
         }
     }

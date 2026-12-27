@@ -120,7 +120,8 @@
         "^(?:/(?:[eE][nN]|[kK][oO]))?/events/\\d+/chat(?:[/?]|$)",
         "^(?:/(?:[eE][nN]|[kK][oO]))?/friendships/\\d+/chat(?:[/?]|$)",
         "^(?:/(?:[eE][nN]|[kK][oO]))?/clubs/[^/]+/(?:plans/\\d+/)?chat(?:[/?]|$)",
-        "^(?:/(?:[eE][nN]|[kK][oO]))?/korean-program/cohorts/\\d+/chat(?:[/?]|$)"
+        "^(?:/(?:[eE][nN]|[kK][oO]))?/korean-program/cohorts/\\d+/chat(?:[/?]|$)",
+        "^(?:/(?:[eE][nN]|[kK][oO]))?/events/\\d+/participant_summary/play(?:[/?]|$)"
       ],
       "properties": {
         "pull_to_refresh_enabled": false
