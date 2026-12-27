@@ -31,6 +31,8 @@ class PathConfigurationAssetTest {
             "/clubs/seoul/chat",
             "/clubs/seoul/plans/9/chat",
             "/korean-program/cohorts/3/chat",
+            "/events/12/participant_summary/play",
+            "/events/12/participant_summary/play/taboo_duel?lang=ko",
             "/new",
             "/edit",
             "/settings",
@@ -149,7 +151,7 @@ class PathConfigurationAssetTest {
     }
 
     @Test
-    fun `chat screens disable pull to refresh and keep the default stack`() {
+    fun `chat and game screens disable pull to refresh and keep the default stack`() {
         val asset = listOf(
             File("src/main/assets/json/path-configuration.json"),
             File("app/src/main/assets/json/path-configuration.json")
@@ -158,7 +160,7 @@ class PathConfigurationAssetTest {
             File("../../shared/path-configuration.json"),
             File("../shared/path-configuration.json")
         ).first(File::isFile)
-        val chatPaths = listOf(
+        val fixedPaths = listOf(
             "/chat",
             "/chat?lang=ko",
             "/events/34/chat",
@@ -166,9 +168,12 @@ class PathConfigurationAssetTest {
             "/friendships/12/chat",
             "/clubs/seoul-runners/chat",
             "/clubs/seoul-runners/plans/9/chat",
-            "/korean-program/cohorts/3/chat"
+            "/korean-program/cohorts/3/chat",
+            "/events/34/participant_summary/play",
+            "/events/34/participant_summary/play?keep_in_touch=1",
+            "/events/34/participant_summary/play/taboo_duel?lang=ko"
         )
-        val refreshablePaths = listOf("/events", "/events/34", "/chatbot", "/clubs/seoul-runners")
+        val refreshablePaths = listOf("/events", "/events/34", "/chatbot", "/clubs/seoul-runners", "/events/34/participant_summary/games")
 
         listOf(asset, shared).forEach { configuration ->
             val rules = Json.parseToJsonElement(configuration.readText()).jsonObject.getValue("rules").jsonArray
@@ -180,7 +185,7 @@ class PathConfigurationAssetTest {
                 rule.jsonObject.getValue("properties").jsonObject.entries
             }.associate { it.key to it.value.jsonPrimitive.content }
 
-            chatPaths.forEach { path ->
+            fixedPaths.forEach { path ->
                 val properties = propertiesFor(path)
                 assertEquals("$configuration: $path refresh", "false", properties["pull_to_refresh_enabled"])
                 assertEquals("$configuration: $path context", "default", properties["context"])

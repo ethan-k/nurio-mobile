@@ -113,7 +113,8 @@
         "^/events/\\d+/chat(?:[/?]|$)",
         "^/friendships/\\d+/chat(?:[/?]|$)",
         "^/clubs/[^/]+/(?:plans/\\d+/)?chat(?:[/?]|$)",
-        "^/korean-program/cohorts/\\d+/chat(?:[/?]|$)"
+        "^/korean-program/cohorts/\\d+/chat(?:[/?]|$)",
+        "^/events/\\d+/participant_summary/play(?:[/?]|$)"
       ],
       "properties": {
         "pull_to_refresh_enabled": false
