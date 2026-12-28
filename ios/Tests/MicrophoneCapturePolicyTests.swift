@@ -39,6 +39,20 @@ final class MicrophoneCapturePolicyTests: XCTestCase {
         XCTAssertTrue(shouldGrant(originHost: "NURIO.KR", originPort: 0, frameURL: nil, webViewURL: translatorURL))
     }
 
+    func testReadsNoFrameURLWhenWebKitLeavesTheRequestOut() {
+        let frame = FrameInfoStub()
+
+        XCTAssertNil(CaptureFrame.requestURL(of: frame))
+        XCTAssertTrue(shouldGrant(frameURL: CaptureFrame.requestURL(of: frame), webViewURL: translatorURL))
+    }
+
+    func testReadsTheFrameURLWhenWebKitProvidesTheRequest() {
+        let frame = FrameInfoStub()
+        frame.request = NSURLRequest(url: translatorURL)
+
+        XCTAssertEqual(CaptureFrame.requestURL(of: frame), translatorURL)
+    }
+
     func testDeniesOtherPathsOnTheTrustedOrigin() {
         [
             "https://nurio.kr/",
@@ -293,4 +307,8 @@ final class CameraCapturePolicyTests: XCTestCase {
             }
         }
     }
+}
+
+private final class FrameInfoStub: NSObject {
+    @objc var request: NSURLRequest?
 }
