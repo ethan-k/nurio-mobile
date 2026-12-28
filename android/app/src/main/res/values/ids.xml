@@ -2,6 +2,7 @@
 <resources>
     <item type="id" name="tab_item_home" />
     <item type="id" name="tab_item_events" />
+    <item type="id" name="tab_item_meet" />
     <item type="id" name="tab_item_chat" />
     <item type="id" name="tab_item_clubs" />
     <item type="id" name="tab_item_profile" />

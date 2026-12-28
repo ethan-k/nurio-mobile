@@ -7,7 +7,7 @@
     android:layout_height="match_parent">
 
     <!-- Keep the bar first so it receives insets before legacy WebViews consume them. -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <com.nurio.android.tabs.CustomerTabBar
         android:id="@+id/customer_tabs"
         style="@style/Widget.Nurio.CustomerTabs"
         android:layout_width="0dp"
@@ -32,6 +32,11 @@
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_events"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/nav_host_meet"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
