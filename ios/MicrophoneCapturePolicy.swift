@@ -129,6 +129,14 @@ enum MicrophoneCapturePolicy {
     }
 }
 
+enum CaptureFrame {
+    /// iOS 17 and 18 pass a frame with a nil `request`, although WebKit declares it nonnull.
+    /// Reading the property from Swift then traps, so read it in a way that allows nil.
+    static func requestURL(of frame: NSObject) -> URL? {
+        (frame.value(forKey: "request") as? NSURLRequest)?.url
+    }
+}
+
 enum CameraCapturePolicy {
     fileprivate static let confirmPathPattern = #"^/events/[0-9]+/human_bingo/confirm/?$"#
 
@@ -283,7 +291,7 @@ final class MicrophoneCaptureWKUIController: WKUIController {
             originHost: origin.host,
             originPort: origin.port,
             isMainFrame: frame.isMainFrame,
-            frameURL: frame.request.url,
+            frameURL: CaptureFrame.requestURL(of: frame),
             webViewURL: webView.url,
             baseURL: trustedBaseURL
         )
@@ -316,7 +324,7 @@ final class MicrophoneCaptureWKUIController: WKUIController {
             originHost: origin.host,
             originPort: origin.port,
             isMainFrame: frame.isMainFrame,
-            frameURL: frame.request.url,
+            frameURL: CaptureFrame.requestURL(of: frame),
             webViewURL: webView.url,
             baseURL: trustedBaseURL
         )
