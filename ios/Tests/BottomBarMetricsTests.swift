@@ -44,6 +44,15 @@ final class BottomBarMetricsTests: XCTestCase {
         XCTAssertEqual(compact.capsuleSize.width, 391)
     }
 
+    func testNarrowPhonesKeepSixHitAreasOf44Points() {
+        for compact in [false, true] {
+            let metrics = BottomBarMetrics(isCompact: compact, containerWidth: 320, bottomSafeAreaInset: 0)
+
+            XCTAssertGreaterThanOrEqual(metrics.capsuleSize.width / 6, 44)
+            XCTAssertLessThanOrEqual(metrics.capsuleSize.width, 320)
+        }
+    }
+
     func testProfilePhotoIsLargerThanTheIconsAndRenderedAtFullSize() {
         for compact in [false, true] {
             let metrics = BottomBarMetrics(isCompact: compact, containerWidth: 440, bottomSafeAreaInset: 34)

@@ -12,7 +12,7 @@ struct BottomBarMetrics {
 
     init(isCompact: Bool, containerWidth: CGFloat, bottomSafeAreaInset: CGFloat) {
         let compactScale: CGFloat = 0.85
-        let minimumWidth: CGFloat = 5 * 44
+        let minimumWidth: CGFloat = 6 * 44
         // Reduce the side margins in narrow windows to preserve the button hit areas.
         let expandedWidth = min(460, containerWidth, max(minimumWidth / compactScale, containerWidth - 46))
         let height: CGFloat = isCompact ? 44 : Self.expandedHeight

@@ -2,10 +2,13 @@ import HotwireNative
 import UIKit
 import WebKit
 
-final class NurioTabBarController: UITabBarController, NavigationHandler {
+/// Shows one navigator per tab above the app's own bottom bar. Not a `UITabBarController`:
+/// from the sixth tab on, that one moves controllers into its "More" screen.
+final class NurioTabBarController: UIViewController, NavigationHandler {
     private enum Tab: String, CaseIterable {
         case home
         case events
+        case meet
         case chat
         case clubs
         case profile
@@ -14,7 +17,7 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             switch self {
             case .home: return AppEnvironment.baseURL.appendingPathComponent("home")
             case .events: return AppEnvironment.eventsURL
-            case .chat, .clubs, .profile: return AppEnvironment.baseURL.appendingPathComponent(rawValue)
+            case .meet, .chat, .clubs, .profile: return AppEnvironment.baseURL.appendingPathComponent(rawValue)
             }
         }
 
@@ -31,6 +34,7 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             switch self {
             case .home: symbol = "house"
             case .events: symbol = "safari"
+            case .meet: symbol = "hand.wave"
             case .chat: symbol = "bubble.left.and.bubble.right"
             case .clubs: symbol = "person.3"
             case .profile: symbol = "person.crop.circle"
@@ -43,14 +47,11 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private let makeNavigator: (Tab) -> Navigator
     private var navigators: [Int: Navigator] = [:]
     private var startedTabs: Set<Int> = []
-    private var shouldScrollToTop = false
     private var tabBarVisibility = TabBarVisibility<WKWebView>()
     private var tabBarScroll = TabBarScrollState()
     private weak var observedScrollView: UIScrollView?
     private var scrollObservation: NSKeyValueObservation?
     private let bottomBar = NurioBottomBar(items: Tab.allCases.map(\.item))
-    private var appliedTabIndex = 0
-    private var isChangingSelection = false
     private let avatarCache: NSCache<NSURL, UIImage> = {
         let cache = NSCache<NSURL, UIImage>()
         cache.countLimit = 24
@@ -60,12 +61,10 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
     private var avatarRequestID: UUID?
     private var avatarPhoto: UIImage?
 
-    override var selectedIndex: Int {
-        didSet { synchronizeProgrammaticSelection() }
-    }
+    private var selectedIndex = 0
 
-    override var selectedViewController: UIViewController? {
-        didSet { synchronizeProgrammaticSelection() }
+    private var selectedViewController: UIViewController? {
+        navigators[selectedIndex]?.rootViewController
     }
 
     private var selectedMainWebView: WKWebView? {
@@ -78,15 +77,11 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
             return navigator
         }
 
-        var controllers = viewControllers ?? []
         let navigator = makeNavigator(Tab.allCases[index])
-        let rootController = navigator.rootViewController
         navigators[index] = navigator
-        controllers[index] = rootController
-        isChangingSelection = true
-        setViewControllers(controllers, animated: false)
-        selectedIndex = index
-        isChangingSelection = false
+        addChild(navigator.rootViewController)
+        navigator.rootViewController.didMove(toParent: self)
+        showSelectedController()
         return navigator
     }
 
@@ -117,13 +112,6 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         }
 
         super.init(nibName: nil, bundle: nil)
-        viewControllers = Tab.allCases.map { _ in
-            let placeholder = UINavigationController()
-            placeholder.setNavigationBarHidden(true, animated: false)
-            return placeholder
-        }
-        selectedIndex = 0
-        delegate = self
         bottomBar.delegate = self
         TabBarVisibilityMessageHandler.register(self)
     }
@@ -135,31 +123,36 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        hideSystemTabBar()
+        view.backgroundColor = .systemBackground
         bottomBar.frame = view.bounds
         bottomBar.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(bottomBar)
-        synchronizeProgrammaticSelection()
-    }
-
-    override func viewWillLayoutSubviews() {
-        super.viewWillLayoutSubviews()
-        hideSystemTabBar()
+        showSelectedController()
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        hideSystemTabBar()
-        view.bringSubviewToFront(bottomBar)
         updateContentBottomInset()
     }
 
-    private func hideSystemTabBar() {
-        if #available(iOS 18.0, *), !isTabBarHidden {
-            setTabBarHidden(true, animated: false)
+    override var childForStatusBarStyle: UIViewController? { selectedViewController }
+    override var childForStatusBarHidden: UIViewController? { selectedViewController }
+    override var childForHomeIndicatorAutoHidden: UIViewController? { selectedViewController }
+    override var childForScreenEdgesDeferringSystemGestures: UIViewController? { selectedViewController }
+
+    // Only the selected tab's view is on screen, so UIKit tells the others they disappeared.
+    private func showSelectedController() {
+        guard isViewLoaded, let content = selectedViewController?.view, content.superview !== view else { return }
+
+        for child in children where child !== selectedViewController {
+            child.viewIfLoaded?.removeFromSuperview()
         }
-        tabBar.alpha = 0
-        tabBar.isHidden = true
+        content.frame = view.bounds
+        content.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.insertSubview(content, belowSubview: bottomBar)
+        setNeedsStatusBarAppearanceUpdate()
+        setNeedsUpdateOfHomeIndicatorAutoHidden()
+        setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
     }
 
     func start() {
@@ -320,7 +313,6 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         let bottomFromScreen = view.bounds.maxY - content.convert(content.bounds, to: view).maxY
         let desiredInset = max(0, max(deviceInset, footprint) - bottomFromScreen)
 
-        // On older UIKit versions the hidden system bar can still contribute to the child's inset.
         var insets = controller.additionalSafeAreaInsets
         let inheritedInset = content.safeAreaInsets.bottom - insets.bottom
         let bottom = desiredInset - inheritedInset
@@ -330,59 +322,39 @@ final class NurioTabBarController: UITabBarController, NavigationHandler {
         }
     }
 
-    private func synchronizeProgrammaticSelection() {
-        guard isViewLoaded, !isChangingSelection, selectedViewController != nil,
-              selectedIndex != appliedTabIndex else { return }
-        refreshSelection(startNavigator: !startedTabs.isEmpty)
-    }
-
-    private func refreshSelection(startNavigator: Bool) {
-        appliedTabIndex = selectedIndex
-        bottomBar.setSelectedIndex(selectedIndex, animated: viewIfLoaded?.window != nil)
-        if startNavigator { start() }
+    private func select(_ index: Int) {
+        selectedIndex = index
+        bottomBar.setSelectedIndex(index, animated: viewIfLoaded?.window != nil)
+        showSelectedController()
+        start()
         observeSelectedScrollView()
         resetTabBarScroll()
         applyTabBarVisibility(tabBarVisibility.isVisible(for: selectedMainWebView))
+    }
+
+    private func reselect() {
+        let navigator = activeNavigator
+        if navigator.rootViewController.viewControllers.count > 1 {
+            navigator.rootViewController.popToRootViewController(animated: true)
+        } else {
+            let scrollView = navigator.activeWebView.scrollView
+            let top = CGPoint(x: scrollView.contentOffset.x, y: -scrollView.adjustedContentInset.top)
+            scrollView.setContentOffset(top, animated: true)
+        }
+        resetTabBarScroll()
     }
 }
 
 extension NurioTabBarController: NurioBottomBarDelegate {
     func bottomBar(_ bar: NurioBottomBar, didTap index: Int) {
-        guard let controller = viewControllers?[index],
-              tabBarController(self, shouldSelect: controller) else { return }
-
-        if index != selectedIndex {
-            isChangingSelection = true
-            selectedIndex = index
-            isChangingSelection = false
-        } else if let navigation = navigators[index]?.rootViewController, navigation.viewControllers.count > 1 {
-            // The system tab bar popped to the root on a re-tap; keep that.
-            navigation.popToRootViewController(animated: true)
-        }
-        tabBarController(self, didSelect: controller)
-    }
-}
-
-extension NurioTabBarController: UITabBarControllerDelegate {
-    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
         // Wait for locale bootstrap before any tab makes its first visit.
-        guard !startedTabs.isEmpty else { return false }
+        guard !startedTabs.isEmpty, Tab.allCases.indices.contains(index) else { return }
 
-        // Check stack depth before UIKit handles a re-tap.
-        shouldScrollToTop = viewController === selectedViewController &&
-            activeNavigator.rootViewController.viewControllers.count == 1
-        return true
-    }
-
-    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        refreshSelection(startNavigator: true)
-
-        if shouldScrollToTop {
-            let scrollView = activeNavigator.activeWebView.scrollView
-            let top = CGPoint(x: scrollView.contentOffset.x, y: -scrollView.adjustedContentInset.top)
-            scrollView.setContentOffset(top, animated: true)
+        if index == selectedIndex {
+            reselect()
+        } else {
+            select(index)
         }
-        shouldScrollToTop = false
     }
 }
 
