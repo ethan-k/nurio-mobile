@@ -14,7 +14,7 @@ class MicrophoneConfigurationTest {
 
     @Test
     fun `manifest declares the record audio permission`() {
-        val manifest = projectprojectFile("src/main/AndroidManifest.xml").readText()
+        val manifest = projectFile("src/main/AndroidManifest.xml").readText()
 
         assertTrue(manifest.contains("<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />"))
     }
