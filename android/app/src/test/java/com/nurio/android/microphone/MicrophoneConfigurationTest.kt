@@ -6,8 +6,15 @@ import org.junit.Test
 
 class MicrophoneConfigurationTest {
     @Test
-    fun `manifest declares the record audio permission`() {
+    fun `manifest lets the web view open the microphone after it is allowed`() {
         val manifest = projectFile("src/main/AndroidManifest.xml").readText()
+
+        assertTrue(manifest.contains("android.permission.MODIFY_AUDIO_SETTINGS"))
+    }
+
+    @Test
+    fun `manifest declares the record audio permission`() {
+        val manifest = projectprojectFile("src/main/AndroidManifest.xml").readText()
 
         assertTrue(manifest.contains("<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />"))
     }
