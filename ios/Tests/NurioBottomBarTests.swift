@@ -49,13 +49,13 @@ final class NurioBottomBarTests: XCTestCase {
         let buttons = try XCTUnwrap(bar.accessibilityElements as? [UIButton])
         XCTAssertTrue(buttons[0].accessibilityTraits.contains(.selected))
 
-        bar.setSelectedIndex(2, animated: false)
+        bar.setSelectedIndex(1, animated: false)
 
         XCTAssertFalse(buttons[0].accessibilityTraits.contains(.selected))
-        XCTAssertTrue(buttons[2].accessibilityTraits.contains([.button, .selected]))
-        XCTAssertEqual(buttons[2].accessibilityLabel, "Meet")
-        XCTAssertTrue(buttons[2].showsLargeContentViewer)
-        XCTAssertEqual(buttons[2].largeContentTitle, "Meet")
+        XCTAssertTrue(buttons[1].accessibilityTraits.contains([.button, .selected]))
+        XCTAssertEqual(buttons[1].accessibilityLabel, "Meet")
+        XCTAssertTrue(buttons[1].showsLargeContentViewer)
+        XCTAssertEqual(buttons[1].largeContentTitle, "Meet")
     }
 
     func testTouchesOutsideTheRoundedEndsReachTheContentBelow() {
@@ -85,7 +85,7 @@ final class NurioBottomBarTests: XCTestCase {
     }
 
     private func makeBar() -> NurioBottomBar {
-        let bar = NurioBottomBar(items: ["Home", "Events", "Meet", "Chat", "Clubs", "Profile"].map {
+        let bar = NurioBottomBar(items: ["Home", "Meet", "Events", "Chat", "Clubs", "Profile"].map {
             .init(title: $0, symbol: "circle")
         })
         bar.frame = CGRect(x: 0, y: 0, width: 440, height: 800)
