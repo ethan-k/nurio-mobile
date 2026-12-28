@@ -6,6 +6,14 @@ import org.junit.Test
 
 class CustomerTabTest {
     @Test
+    fun meetComesRightAfterHomeAndProfileIsLast() {
+        assertEquals(
+            listOf("home", "meet", "events", "chat", "clubs", "profile"),
+            CustomerTab.entries.map { it.key },
+        )
+    }
+
+    @Test
     fun tabItemsAndNavigatorHostsHaveUniqueDisjointIds() {
         val tabs = CustomerTab.entries
         val itemIds = tabs.map { it.itemId }.toSet()
