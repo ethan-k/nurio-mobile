@@ -6,9 +6,9 @@ import org.junit.Test
 
 class CustomerTabTest {
     @Test
-    fun meetComesRightAfterHomeAndProfileIsLast() {
+    fun meetComesThirdAndProfileIsLast() {
         assertEquals(
-            listOf("home", "meet", "events", "chat", "clubs", "profile"),
+            listOf("home", "events", "meet", "chat", "clubs", "profile"),
             CustomerTab.entries.map { it.key },
         )
     }
