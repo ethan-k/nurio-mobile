@@ -7,8 +7,8 @@ import WebKit
 final class NurioTabBarController: UIViewController, NavigationHandler {
     private enum Tab: String, CaseIterable {
         case home
-        case meet
         case events
+        case meet
         case chat
         case clubs
         case profile
@@ -33,8 +33,8 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
             let symbol: String
             switch self {
             case .home: symbol = "house"
-            case .meet: symbol = "hand.wave"
             case .events: symbol = "safari"
+            case .meet: symbol = "hand.wave"
             case .chat: symbol = "bubble.left.and.bubble.right"
             case .clubs: symbol = "person.3"
             case .profile: symbol = "person.crop.circle"
