@@ -17,11 +17,14 @@ struct TabBarReport: Equatable {
     let avatar: Avatar
     /// Nil when the page has no member navigation, so the last known counts stay.
     let badges: Badges?
+    /// The website's current tabs. Nil when the page has none or they are unusable.
+    let tabs: [CustomerTab]?
 
     init?(body: Any) {
         guard let fields = body as? [String: Any], let visible = fields["visible"] as? Bool else { return nil }
         self.visible = visible
         pageLoaded = fields["pageLoaded"] as? Bool ?? false
+        tabs = CustomerTab.list(from: fields["tabs"])
         if visible {
             badges = Badges(chat: max(0, fields["chatUnreadCount"] as? Int ?? 0),
                             profile: max(0, fields["profileBadgeCount"] as? Int ?? 0))
