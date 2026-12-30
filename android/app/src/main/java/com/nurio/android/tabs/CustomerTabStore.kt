@@ -7,9 +7,7 @@ import androidx.core.content.edit
 internal class CustomerTabStore(private val context: Context) {
     private val preferences = context.getSharedPreferences("customer_tabs", Context.MODE_PRIVATE)
 
-    fun load(): List<CustomerTab> = CustomerTab.decode(preferences.getString(KEY, null)) ?: standard()
-
-    fun standard(): List<CustomerTab> = CustomerTab.standard(context::getString)
+    fun load(): List<CustomerTab> = CustomerTab.decode(preferences.getString(KEY, null)) ?: CustomerTab.standard(context::getString)
 
     fun save(tabs: List<CustomerTab>) {
         preferences.edit { putString(KEY, CustomerTab.encode(tabs)) }

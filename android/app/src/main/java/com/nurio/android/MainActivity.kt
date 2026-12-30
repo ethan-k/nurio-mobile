@@ -100,13 +100,11 @@ class MainActivity :
         installSplashScreen()
         enableEdgeToEdge()
         // Restored screens belong to the tabs they were opened in, even if a newer list was saved since.
-        // Set before super.onCreate, which restores the navigator hosts.
-        tabList = if (savedInstanceState == null) {
-            tabStore.load()
-        } else {
-            CustomerTab.decode(savedInstanceState.getString(TAB_LIST_KEY)) ?: tabStore.standard()
-        }
-        super.onCreate(savedInstanceState)
+        // Set before super.onCreate, which restores the navigator hosts. State without a tab list
+        // comes from an older app version with other host IDs, so that one starts fresh.
+        val restoredTabs = CustomerTab.decode(savedInstanceState?.getString(TAB_LIST_KEY))
+        tabList = restoredTabs ?: tabStore.load()
+        super.onCreate(savedInstanceState.takeIf { restoredTabs != null })
 
         startupCoordinator = MainActivityStartupCoordinator(
             bootstrapLocale = {
