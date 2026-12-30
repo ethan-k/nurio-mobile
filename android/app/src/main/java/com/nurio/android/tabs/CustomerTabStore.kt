@@ -1,6 +1,7 @@
 package com.nurio.android.tabs
 
 import android.content.Context
+import androidx.core.content.edit
 
 /** Keeps the last reported list for the next launch, so tabs never move while the app is open. */
 internal class CustomerTabStore(private val context: Context) {
@@ -11,7 +12,7 @@ internal class CustomerTabStore(private val context: Context) {
     fun standard(): List<CustomerTab> = CustomerTab.standard(context::getString)
 
     fun save(tabs: List<CustomerTab>) {
-        preferences.edit().putString(KEY, CustomerTab.encode(tabs)).apply()
+        preferences.edit { putString(KEY, CustomerTab.encode(tabs)) }
     }
 
     private companion object {
