@@ -47,6 +47,12 @@ final class CustomerTabTests: XCTestCase {
         }
     }
 
+    func testDropsThePageLanguageFromLinks() {
+        let tabs = CustomerTab.list(from: [entry("home", path: "/ko/home"), entry("events", path: "/en/events?a=1")])
+
+        XCTAssertEqual(tabs?.map(\.path), ["/home", "/events?a=1"])
+    }
+
     func testUnknownIconsUseAGenericSymbol() {
         XCTAssertEqual(CustomerTab(key: "new", path: "/new", title: "New", icon: "new").symbol, "square.grid.2x2")
     }

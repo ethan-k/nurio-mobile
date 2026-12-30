@@ -39,7 +39,8 @@ struct CustomerTab: Codable, Equatable {
         let tabs = entries.compactMap { entry -> CustomerTab? in
             guard let key = entry["key"] as? String, let path = entry["path"] as? String,
                   let title = entry["title"] as? String, let icon = entry["icon"] as? String else { return nil }
-            return CustomerTab(key: key, path: path, title: title, icon: icon)
+            // Without the page's language prefix, the server keeps choosing the member's own language.
+            return CustomerTab(key: key, path: LocalePath.stripLocalePrefix(path), title: title, icon: icon)
         }
         return tabs.count == entries.count && isUsable(tabs) ? tabs : nil
     }
