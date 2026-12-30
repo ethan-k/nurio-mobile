@@ -2,6 +2,7 @@ package com.nurio.android.tabs
 
 import com.nurio.android.AppEnvironment
 import com.nurio.android.BuildConfig
+import com.nurio.android.LocalePath
 import com.nurio.android.R
 import dev.hotwire.navigation.navigator.NavigatorConfiguration
 import kotlinx.serialization.json.Json
@@ -92,7 +93,8 @@ internal data class CustomerTab(
                 val fields = entry as? JsonObject ?: return null
                 CustomerTab(
                     key = fields.text("key") ?: return null,
-                    path = fields.text("path")?.takeIf(::isAppPath) ?: return null,
+                    // Without the page's language prefix, the server keeps choosing the member's own language.
+                    path = fields.text("path")?.let(LocalePath::strip)?.takeIf(::isAppPath) ?: return null,
                     title = fields.text("title") ?: return null,
                     iconName = fields.text("icon") ?: return null,
                     slot = slot,

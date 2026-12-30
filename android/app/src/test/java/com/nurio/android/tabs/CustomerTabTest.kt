@@ -49,6 +49,13 @@ class CustomerTabTest {
     }
 
     @Test
+    fun dropsThePageLanguageFromLinks() {
+        val tabs = CustomerTab.decode("[${entry("home", "/ko/home")},${entry("events", "/en/events?a=1")}]")
+
+        assertEquals(listOf("/home", "/events?a=1"), tabs?.map { it.path })
+    }
+
+    @Test
     fun unknownIconsUseAGenericIcon() {
         assertEquals(R.drawable.tab_more, CustomerTab.decode("[${entry("home")},${entry("new")}]")!![1].icon)
     }
