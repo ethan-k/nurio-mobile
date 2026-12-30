@@ -16,12 +16,14 @@ import dev.hotwire.navigation.navigator.NavigatorHost
 internal class CustomerTabController(
     private val activity: MainActivity,
     private val bar: BottomNavigationView,
+    private val tabs: List<CustomerTab>,
+    private val store: CustomerTabStore,
     initialTab: CustomerTab,
     private val onTabChanged: () -> Unit,
 ) {
     private val pages = TabPageState()
     private val fragments = activity.supportFragmentManager
-    private val avatar: ProfileTabAvatar
+    private val avatar: ProfileTabAvatar?
     private val systemBars = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
     private val originalLightNavigationBar = systemBars.isAppearanceLightNavigationBars
     var selectedTab = initialTab
@@ -40,7 +42,7 @@ internal class CustomerTabController(
             insets
         }
         ViewCompat.requestApplyInsets(bar)
-        avatar = ProfileTabAvatar(activity, bar.menu.addTabs())
+        avatar = bar.menu.addTabs()?.let { ProfileTabAvatar(activity, it) }
         bar.menu.findItem(initialTab.itemId).isChecked = true
         mount(initialTab)
         render()
@@ -48,7 +50,7 @@ internal class CustomerTabController(
             if (fragments.isStateSaved || activity.delegate.currentNavigator?.currentDestination !is WebFragment) {
                 return@setOnItemSelectedListener false
             }
-            selectedTab = CustomerTab.entries.first { it.itemId == item.itemId }
+            selectedTab = tabs.first { it.itemId == item.itemId }
             mount(selectedTab)
             render()
             onTabChanged()
@@ -71,6 +73,7 @@ internal class CustomerTabController(
     fun report(tab: CustomerTab, report: TabPageReport) {
         pages.update(tab, report)
         report.badges?.let(::showBadges)
+        report.tabs?.let(store::save)
         if (tab == selectedTab) render()
     }
 
@@ -79,7 +82,8 @@ internal class CustomerTabController(
         showBadge(CustomerTab.PROFILE, badges.profile)
     }
 
-    private fun showBadge(tab: CustomerTab, count: Int) {
+    private fun showBadge(key: String, count: Int) {
+        val tab = tabs.firstOrNull { it.key == key } ?: return
         if (count > 0) {
             bar.getOrCreateBadge(tab.itemId).apply {
                 maxCharacterCount = 3
@@ -97,7 +101,7 @@ internal class CustomerTabController(
             // Let Hotwire handle system Back. Popping directly through the primary
             // NavHost bypasses Hotwire's WebView detach before navigation.
             setPrimaryNavigationFragment(null)
-            CustomerTab.entries.forEach { candidate ->
+            tabs.forEach { candidate ->
                 val existing = fragments.findFragmentById(candidate.hostId)
                 if (candidate == tab) {
                     val host = existing ?: NavigatorHost().also { add(candidate.hostId, it) }
@@ -122,20 +126,20 @@ internal class CustomerTabController(
 
         val report = pages.page(selectedTab) ?: return
         when (val image = report.avatar) {
-            AvatarReport.Absent -> if (!report.hasNavigation) avatar.show(null) else Unit
-            AvatarReport.Clear -> avatar.show(null)
-            is AvatarReport.Photo -> avatar.show(image.url)
+            AvatarReport.Absent -> if (!report.hasNavigation) avatar?.show(null)
+            AvatarReport.Clear -> avatar?.show(null)
+            is AvatarReport.Photo -> avatar?.show(image.url)
         }
     }
 
-    private fun android.view.Menu.addTabs(): android.view.MenuItem {
-        for (tab in CustomerTab.entries) {
-            add(0, tab.itemId, tab.ordinal, tab.title).apply {
+    private fun android.view.Menu.addTabs(): android.view.MenuItem? {
+        for (tab in tabs) {
+            add(0, tab.itemId, tab.slot, tab.title).apply {
                 isCheckable = true
-                setContentDescription(activity.getString(tab.title))
+                setContentDescription(tab.title)
                 setIcon(tab.icon)
             }
         }
-        return findItem(CustomerTab.PROFILE.itemId)
+        return tabs.firstOrNull { it.key == CustomerTab.PROFILE }?.let { findItem(it.itemId) }
     }
 }

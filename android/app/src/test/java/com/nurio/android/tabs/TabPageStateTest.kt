@@ -7,19 +7,21 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TabPageStateTest {
+    private val standard = CustomerTab.standard { "title" }
+
     @Test
     fun visibilityDefaultsToVisibleAndFollowsEachTabsOwnPages() {
         val state = TabPageState()
-        CustomerTab.entries.forEach { assertTrue(state.isVisible(it)) }
+        standard.forEach { assertTrue(state.isVisible(it)) }
 
-        state.update(CustomerTab.EVENTS, TabPageReport.noNavigation)
-        assertFalse(state.isVisible(CustomerTab.EVENTS))
-        assertTrue(state.isVisible(CustomerTab.HOME))
+        state.update(standard[1], TabPageReport.noNavigation)
+        assertFalse(state.isVisible(standard[1]))
+        assertTrue(state.isVisible(standard[0]))
 
-        state.update(CustomerTab.EVENTS, TabPageReport(true, AvatarReport.Absent))
-        state.update(CustomerTab.PROFILE, TabPageReport.noNavigation)
-        assertTrue(state.isVisible(CustomerTab.EVENTS))
-        assertFalse(state.isVisible(CustomerTab.PROFILE))
+        state.update(standard[1], TabPageReport(true, AvatarReport.Absent))
+        state.update(standard[5], TabPageReport.noNavigation)
+        assertTrue(state.isVisible(standard[1]))
+        assertFalse(state.isVisible(standard[5]))
     }
 
     @Test
@@ -35,6 +37,17 @@ class TabPageStateTest {
             reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"chatUnreadCount":"x"}""")?.badges,
         )
         assertNull(reportForEvents("""{"location":"$eventsLocation","hasNavigation":false}""")?.badges)
+    }
+
+    @Test
+    fun reportsCarryTheTabsWhenTheyAreUsable() {
+        val tabs = """[{"key":"home","path":"/home","title":"Home","icon":"home"},{"key":"chat","path":"/chat","title":"Chat","icon":"chat"}]"""
+
+        assertEquals(
+            listOf("home", "chat"),
+            reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"tabs":$tabs}""")?.tabs?.map { it.key },
+        )
+        assertNull(reportForEvents("""{"location":"$eventsLocation","hasNavigation":true,"tabs":"bad"}""")?.tabs)
     }
 
     @Test

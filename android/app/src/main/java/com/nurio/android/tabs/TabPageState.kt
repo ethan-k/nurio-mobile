@@ -27,6 +27,8 @@ internal data class TabPageReport(
     val avatar: AvatarReport,
     // Null when the page has no member navigation, so the last known counts stay.
     val badges: TabBadges? = null,
+    // The website's current tabs. Null when the page has none or they are unusable.
+    val tabs: List<CustomerTab>? = null,
 ) {
     companion object {
         val noNavigation = TabPageReport(false, AvatarReport.Absent)
@@ -52,7 +54,7 @@ internal data class TabPageReport(
             } else {
                 null
             }
-            return TabPageReport(true, avatar, badges)
+            return TabPageReport(true, avatar, badges, CustomerTab.list(data["tabs"]))
         }
 
         private fun JsonObject.count(key: String): Int =

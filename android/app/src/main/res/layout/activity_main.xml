@@ -26,32 +26,32 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_home"
+            android:id="@+id/nav_host_0"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_events"
+            android:id="@+id/nav_host_1"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_meet"
+            android:id="@+id/nav_host_2"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_chat"
+            android:id="@+id/nav_host_3"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_clubs"
+            android:id="@+id/nav_host_4"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/nav_host_profile"
+            android:id="@+id/nav_host_5"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 

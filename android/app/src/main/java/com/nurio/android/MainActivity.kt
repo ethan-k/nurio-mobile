@@ -44,6 +44,7 @@ import com.nurio.android.startup.MainActivityStartupCoordinator
 import com.nurio.android.fragments.WebFragment
 import com.nurio.android.tabs.CustomerTab
 import com.nurio.android.tabs.CustomerTabController
+import com.nurio.android.tabs.CustomerTabStore
 import com.nurio.android.tabs.TabPageReport
 import com.nurio.android.webview.LegacyWebViewInsets
 import com.nurio.android.webview.PaymentPopupWindow
@@ -77,6 +78,8 @@ class MainActivity :
 
     private lateinit var startupCoordinator: MainActivityStartupCoordinator
     private var tabs: CustomerTabController? = null
+    private val tabStore by lazy { CustomerTabStore(this) }
+    private lateinit var tabList: List<CustomerTab>
     private var hasResumedOnce = false
     private val navigationHandler = Handler(Looper.getMainLooper())
     private val navigationLifecycleCallbacks = object : FragmentManager.FragmentLifecycleCallbacks() {
@@ -96,6 +99,13 @@ class MainActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
+        // Restored screens belong to the tabs they were opened in, even if a newer list was saved since.
+        // Set before super.onCreate, which restores the navigator hosts.
+        tabList = if (savedInstanceState == null) {
+            tabStore.load()
+        } else {
+            CustomerTab.decode(savedInstanceState.getString(TAB_LIST_KEY)) ?: tabStore.standard()
+        }
         super.onCreate(savedInstanceState)
 
         startupCoordinator = MainActivityStartupCoordinator(
@@ -113,10 +123,10 @@ class MainActivity :
                     webContent = findViewById(R.id.tab_content),
                     bottomBar = bar,
                 )
-                val initialTab = CustomerTab.entries.firstOrNull {
+                val initialTab = tabList.firstOrNull {
                     it.key == savedInstanceState?.getString(SELECTED_TAB_KEY)
-                } ?: CustomerTab.HOME
-                tabs = CustomerTabController(this, bar, initialTab) {
+                } ?: tabList.first()
+                tabs = CustomerTabController(this, bar, tabList, tabStore, initialTab) {
                     startupCoordinator.onDestinationStateChanged()
                     publishVisibleLocation()
                 }
@@ -136,6 +146,7 @@ class MainActivity :
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString(SELECTED_TAB_KEY, tabs?.selectedTab?.key)
+        outState.putString(TAB_LIST_KEY, CustomerTab.encode(tabList))
         super.onSaveInstanceState(outState)
     }
 
@@ -215,11 +226,11 @@ class MainActivity :
         if (::startupCoordinator.isInitialized) startupCoordinator.onNavigatorReady()
     }
 
-    override fun navigatorConfigurations() = CustomerTab.entries.map { it.configuration }
+    override fun navigatorConfigurations() = tabList.map { it.configuration }
 
     internal fun onTabPageReported(webView: WebView, report: TabPageReport) {
         val controller = tabs ?: return
-        val tab = CustomerTab.entries.firstOrNull {
+        val tab = tabList.firstOrNull {
             val navigator = delegate.findNavigatorHost(it.hostId)?.navigator ?: return@firstOrNull false
             val destination = navigator.currentDestination as? WebFragment ?: return@firstOrNull false
             val session = navigator.session
@@ -597,6 +608,7 @@ class MainActivity :
         const val APP_RESUMED_SCRIPT = "window.dispatchEvent(new Event(\"nurio:app-resumed\"))"
 
         private const val SELECTED_TAB_KEY = "selected_customer_tab"
+        private const val TAB_LIST_KEY = "tab_list"
         private const val TAG = "MainActivity"
         private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1001
         private const val PAYMENT_RETURN_GRACE_PERIOD_MILLIS = 2_000L

@@ -1,26 +1,58 @@
 package com.nurio.android.tabs
 
+import com.nurio.android.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CustomerTabTest {
+    private val standard = CustomerTab.standard { "title" }
+
     @Test
-    fun meetComesThirdAndProfileIsLast() {
-        assertEquals(
-            listOf("home", "events", "meet", "chat", "clubs", "profile"),
-            CustomerTab.entries.map { it.key },
-        )
+    fun standardTabsKeepMeetThirdAndProfileLast() {
+        assertEquals(listOf("home", "events", "meet", "chat", "clubs", "profile"), standard.map { it.key })
     }
 
     @Test
     fun tabItemsAndNavigatorHostsHaveUniqueDisjointIds() {
-        val tabs = CustomerTab.entries
-        val itemIds = tabs.map { it.itemId }.toSet()
-        val hostIds = tabs.map { it.hostId }.toSet()
+        val itemIds = standard.map { it.itemId }.toSet()
+        val hostIds = standard.map { it.hostId }.toSet()
 
-        assertEquals("Tab item IDs must be unique", tabs.size, itemIds.size)
-        assertEquals("Navigator host IDs must be unique", tabs.size, hostIds.size)
+        assertEquals("Tab item IDs must be unique", standard.size, itemIds.size)
+        assertEquals("Navigator host IDs must be unique", standard.size, hostIds.size)
         assertTrue("Tab items and navigator hosts must have distinct IDs", itemIds.intersect(hostIds).isEmpty())
     }
+
+    @Test
+    fun savedTabsKeepTheirOrderLinksAndIcons() {
+        val tabs = CustomerTab.decode("[${entry("events")},${entry("games", "/play")},${entry("profile")}]")!!
+
+        assertEquals(tabs, CustomerTab.decode(CustomerTab.encode(tabs)))
+        assertEquals(listOf("events", "games", "profile"), tabs.map { it.key })
+        assertEquals("/play", tabs[1].path)
+        assertEquals(R.drawable.tab_games, tabs[1].icon)
+    }
+
+    @Test
+    fun rejectsUnusableLists() {
+        val home = entry("home")
+        for (json in listOf(
+            null, "", "broken", "{}", "[]", "[$home]", "[$home,$home]", "[$home,{\"key\":\"events\"}]",
+            (0..6).joinToString(",", "[", "]") { entry("tab$it") },
+        )) {
+            assertNull(json, CustomerTab.decode(json))
+        }
+        for (path in listOf("", "events", "//example.org", "https://example.org", "/bad path")) {
+            assertNull(path, CustomerTab.decode("[$home,${entry("events", path)}]"))
+        }
+    }
+
+    @Test
+    fun unknownIconsUseAGenericIcon() {
+        assertEquals(R.drawable.tab_more, CustomerTab.decode("[${entry("home")},${entry("new")}]")!![1].icon)
+    }
+
+    private fun entry(key: String, path: String = "/$key") =
+        """{"key":"$key","path":"$path","title":"$key","icon":"$key"}"""
 }
