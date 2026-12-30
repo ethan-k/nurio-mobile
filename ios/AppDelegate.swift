@@ -119,6 +119,12 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 if (nav) {
                     report.chatUnreadCount = parseInt(nav.dataset.chatUnreadCount, 10) || 0;
                     report.profileBadgeCount = parseInt(nav.dataset.profileBadgeCount, 10) || 0;
+                    report.tabs = Array.from(nav.querySelectorAll('a[data-navigation-key]'), (link) => ({
+                        key: link.dataset.navigationKey,
+                        path: link.getAttribute('href') || '',
+                        title: link.querySelector('.nurio-mobile-tab-label')?.textContent.trim() || '',
+                        icon: link.dataset.navigationIcon || link.dataset.navigationKey
+                    }));
                     const avatarURL = nav.dataset.avatarUrl;
                     report.avatarURL = null;
                     if (avatarURL) {

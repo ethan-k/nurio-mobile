@@ -131,10 +131,10 @@ final class NurioBottomBar: UIView {
         }
     }
 
-    func setProfileAvatar(_ image: UIImage?, selectedImage: UIImage?) {
-        let profileButton = buttons[buttons.count - 1]
-        profileButton.avatar = image
-        profileButton.selectedAvatar = selectedImage
+    func setAvatar(_ image: UIImage?, selectedImage: UIImage?, at index: Int) {
+        guard buttons.indices.contains(index) else { return }
+        buttons[index].avatar = image
+        buttons[index].selectedAvatar = selectedImage
         setNeedsLayout()
     }
 

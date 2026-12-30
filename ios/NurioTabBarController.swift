@@ -5,53 +5,16 @@ import WebKit
 /// Shows one navigator per tab above the app's own bottom bar. Not a `UITabBarController`:
 /// from the sixth tab on, that one moves controllers into its "More" screen.
 final class NurioTabBarController: UIViewController, NavigationHandler {
-    private enum Tab: String, CaseIterable {
-        case home
-        case events
-        case meet
-        case chat
-        case clubs
-        case profile
-
-        var startURL: URL {
-            switch self {
-            case .home: return AppEnvironment.baseURL.appendingPathComponent("home")
-            case .events: return AppEnvironment.eventsURL
-            case .meet, .chat, .clubs, .profile: return AppEnvironment.baseURL.appendingPathComponent(rawValue)
-            }
-        }
-
-        var title: String {
-            NSLocalizedString("tab_\(rawValue)", comment: "Customer tab title")
-        }
-
-        var index: Int {
-            Self.allCases.firstIndex(of: self)!
-        }
-
-        var item: NurioBottomBar.Item {
-            let symbol: String
-            switch self {
-            case .home: symbol = "house"
-            case .events: symbol = "safari"
-            case .meet: symbol = "hand.wave"
-            case .chat: symbol = "bubble.left.and.bubble.right"
-            case .clubs: symbol = "person.3"
-            case .profile: symbol = "person.crop.circle"
-            }
-
-            return NurioBottomBar.Item(title: title, symbol: symbol)
-        }
-    }
-
-    private let makeNavigator: (Tab) -> Navigator
+    private let tabs: [CustomerTab]
+    private let tabStore: CustomerTabStore
+    private let makeNavigator: (CustomerTab) -> Navigator
     private var navigators: [Int: Navigator] = [:]
     private var startedTabs: Set<Int> = []
     private var tabBarVisibility = TabBarVisibility<WKWebView>()
     private var tabBarScroll = TabBarScrollState()
     private weak var observedScrollView: UIScrollView?
     private var scrollObservation: NSKeyValueObservation?
-    private let bottomBar = NurioBottomBar(items: Tab.allCases.map(\.item))
+    private let bottomBar: NurioBottomBar
     private let avatarCache: NSCache<NSURL, UIImage> = {
         let cache = NSCache<NSURL, UIImage>()
         cache.countLimit = 24
@@ -77,7 +40,7 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
             return navigator
         }
 
-        let navigator = makeNavigator(Tab.allCases[index])
+        let navigator = makeNavigator(tabs[index])
         navigators[index] = navigator
         addChild(navigator.rootViewController)
         navigator.rootViewController.didMove(toParent: self)
@@ -86,15 +49,19 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
     }
 
     init(
+        tabStore: CustomerTabStore = CustomerTabStore(),
         navigatorDelegate: NavigatorDelegate,
         navigationControllerDelegate: UINavigationControllerDelegate,
         microphonePermission: @escaping () -> MicrophoneCapturePolicy.SystemMicrophonePermission,
         showMicrophoneSettingsRecovery: @escaping () -> Void,
         showCameraSettingsRecovery: @escaping () -> Void
     ) {
+        self.tabStore = tabStore
+        tabs = tabStore.load()
+        bottomBar = NurioBottomBar(items: tabs.map { .init(title: $0.title, symbol: $0.symbol) })
         makeNavigator = { [weak navigatorDelegate, weak navigationControllerDelegate] tab in
             let navigator = Navigator(
-                configuration: .init(name: "Nurio-\(tab.rawValue)", startLocation: tab.startURL),
+                configuration: .init(name: "Nurio-\(tab.key)", startLocation: tab.startURL(baseURL: AppEnvironment.baseURL)),
                 delegate: navigatorDelegate
             )
             navigator.webkitUIDelegate = MicrophoneCaptureWKUIController(
@@ -188,10 +155,22 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
         if mainWebViews.contains(where: { $0 === webView }) {
             updateProfileAvatar(report.avatar)
             if let badges = report.badges {
-                bottomBar.setBadge(badges.chat, at: Tab.chat.index)
-                bottomBar.setBadge(badges.profile, at: Tab.profile.index)
+                setBadge(badges.chat, forTab: "chat")
+                setBadge(badges.profile, forTab: "profile")
+            }
+            if let reportedTabs = report.tabs {
+                tabStore.save(reportedTabs)
             }
         }
+    }
+
+    private func index(ofTab key: String) -> Int? {
+        tabs.firstIndex { $0.key == key }
+    }
+
+    private func setBadge(_ count: Int, forTab key: String) {
+        guard let index = index(ofTab: key) else { return }
+        bottomBar.setBadge(count, at: index)
     }
 
     func mainNavigationWillShow(in navigationController: UINavigationController) {
@@ -274,16 +253,18 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
     }
 
     private func applyProfileAvatar() {
+        guard let profileIndex = index(ofTab: "profile") else { return }
         guard let avatarPhoto else {
-            bottomBar.setProfileAvatar(nil, selectedImage: nil)
+            bottomBar.setAvatar(nil, selectedImage: nil, at: profileIndex)
             return
         }
         let scale = traitCollection.displayScale
         let ringColor = UIColor.label.resolvedColor(with: traitCollection)
-        bottomBar.setProfileAvatar(
+        bottomBar.setAvatar(
             ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, size: BottomBarMetrics.maximumAvatarSize),
             selectedImage: ProfileTabAvatar.icon(from: avatarPhoto, scale: scale, size: BottomBarMetrics.maximumAvatarSize,
-                                                 ringColor: ringColor)
+                                                 ringColor: ringColor),
+            at: profileIndex
         )
     }
 
@@ -348,7 +329,7 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
 extension NurioTabBarController: NurioBottomBarDelegate {
     func bottomBar(_ bar: NurioBottomBar, didTap index: Int) {
         // Wait for locale bootstrap before any tab makes its first visit.
-        guard !startedTabs.isEmpty, Tab.allCases.indices.contains(index) else { return }
+        guard !startedTabs.isEmpty, tabs.indices.contains(index) else { return }
 
         if index == selectedIndex {
             reselect()
