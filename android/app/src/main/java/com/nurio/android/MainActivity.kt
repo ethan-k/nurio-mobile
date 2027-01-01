@@ -121,9 +121,7 @@ class MainActivity :
                     webContent = findViewById(R.id.tab_content),
                     bottomBar = bar,
                 )
-                val initialTab = tabList.firstOrNull {
-                    it.key == savedInstanceState?.getString(SELECTED_TAB_KEY)
-                } ?: tabList.first()
+                val initialTab = CustomerTab.initial(tabList, savedInstanceState?.getString(SELECTED_TAB_KEY))
                 tabs = CustomerTabController(this, bar, tabList, tabStore, initialTab) {
                     startupCoordinator.onDestinationStateChanged()
                     publishVisibleLocation()

@@ -15,6 +15,10 @@ struct CustomerTab: Codable, Equatable {
                     title: NSLocalizedString("tab_\(key)", comment: "Customer tab title"), icon: key)
     }
 
+    static func launchIndex(in tabs: [CustomerTab]) -> Int {
+        tabs.firstIndex { $0.key == "meet" } ?? 0
+    }
+
     var symbol: String {
         switch icon {
         case "home": return "house"

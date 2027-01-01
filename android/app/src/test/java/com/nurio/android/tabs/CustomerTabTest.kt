@@ -10,6 +10,13 @@ class CustomerTabTest {
     private val standard = CustomerTab.standard { "title" }
 
     @Test
+    fun launchPrefersRestoredTabThenMeetThenFirstAvailable() {
+        assertEquals("meet", CustomerTab.initial(standard, null).key)
+        assertEquals("chat", CustomerTab.initial(standard, "chat").key)
+        assertEquals("home", CustomerTab.initial(standard.take(2), null).key)
+    }
+
+    @Test
     fun standardTabsKeepMeetThirdAndProfileLast() {
         assertEquals(listOf("home", "events", "meet", "chat", "clubs", "profile"), standard.map { it.key })
     }

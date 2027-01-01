@@ -14,6 +14,11 @@ final class CustomerTabTests: XCTestCase {
         defaults.removePersistentDomain(forName: suiteName)
     }
 
+    func testLaunchSelectsMeetOrTheFirstAvailableTab() {
+        XCTAssertEqual(CustomerTab.launchIndex(in: CustomerTab.standard), 2)
+        XCTAssertEqual(CustomerTab.launchIndex(in: CustomerTab.standard.filter { $0.key != "meet" }), 0)
+    }
+
     func testUsesTheStandardTabsBeforeAnyReport() {
         XCTAssertEqual(CustomerTabStore(defaults: defaults).load().map(\.key),
                        ["home", "events", "meet", "chat", "clubs", "profile"])

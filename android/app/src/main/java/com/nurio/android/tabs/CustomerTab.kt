@@ -30,6 +30,11 @@ internal data class CustomerTab(
         get() = NavigatorConfiguration(key, AppEnvironment.tabLocation(BuildConfig.BASE_URL, path), hostId)
 
     companion object {
+        fun initial(tabs: List<CustomerTab>, restoredKey: String?): CustomerTab =
+            tabs.firstOrNull { it.key == restoredKey }
+                ?: tabs.firstOrNull { it.key == "meet" }
+                ?: tabs.first()
+
         const val CHAT = "chat"
         const val PROFILE = "profile"
 

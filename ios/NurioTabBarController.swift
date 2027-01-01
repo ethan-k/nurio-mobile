@@ -58,6 +58,7 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
     ) {
         self.tabStore = tabStore
         tabs = tabStore.load()
+        selectedIndex = CustomerTab.launchIndex(in: tabs)
         bottomBar = NurioBottomBar(items: tabs.map { .init(title: $0.title, symbol: $0.symbol) })
         makeNavigator = { [weak navigatorDelegate, weak navigationControllerDelegate] tab in
             let navigator = Navigator(
@@ -79,6 +80,7 @@ final class NurioTabBarController: UIViewController, NavigationHandler {
         }
 
         super.init(nibName: nil, bundle: nil)
+        bottomBar.setSelectedIndex(selectedIndex, animated: false)
         bottomBar.delegate = self
         TabBarVisibilityMessageHandler.register(self)
     }
