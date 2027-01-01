@@ -58,10 +58,12 @@ final class LiveActivityTokenStoreTests: XCTestCase {
 
         XCTAssertEqual(body["fcmToken"] as? String, "fcm-abc")
         let tokens = try XCTUnwrap(body["tokens"] as? [NSDictionary])
-        XCTAssertEqual(tokens, [
-            ["kind": "push_to_start", "token": "dead"],
-            ["kind": "activity", "token": "beef", "eventId": 123],
-        ])
+        XCTAssertEqual(
+            tokens,
+            [
+                ["kind": "push_to_start", "token": "dead", "countdown": true],
+                ["kind": "activity", "token": "beef", "eventId": 123, "countdown": false],
+            ])
     }
 
     func testShouldPersistTokensAcrossStoreInstances() {
@@ -69,7 +71,7 @@ final class LiveActivityTokenStoreTests: XCTestCase {
 
         let payload = makeStore().payload(fcmToken: nil)
 
-        XCTAssertEqual(payload.tokens, [.init(kind: "activity", token: "01", eventId: 7)])
+        XCTAssertEqual(payload.tokens, [.init(kind: "activity", token: "01", eventId: 7, countdown: false)])
     }
 
     func testShouldDropTokensOfEndedActivities() {
@@ -81,7 +83,7 @@ final class LiveActivityTokenStoreTests: XCTestCase {
         store.removeActivity(id: "a")
         store.retainActivities(ids: ["b"])
 
-        XCTAssertEqual(store.payload(fcmToken: nil).tokens, [.init(kind: "activity", token: "02", eventId: 2)])
+        XCTAssertEqual(store.payload(fcmToken: nil).tokens, [.init(kind: "activity", token: "02", eventId: 2, countdown: false)])
     }
 
     func testShouldNotifyOnlyWhenATokenActuallyChanges() {
@@ -158,9 +160,10 @@ final class EventGroupSyncRequestTests: XCTestCase {
     }
 
     func testShouldDecodeSyncMessageWithOffsetEndTime() throws {
-        let request = try decode("""
-        {"eventId":123,"eventTitle":"Friday Meetup","groupName":"Table 3","topic":"Travel","endsAt":"2026-10-23T22:00:00+09:00"}
-        """)
+        let request = try decode(
+            """
+            {"eventId":123,"eventTitle":"Friday Meetup","groupName":"Table 3","topic":"Travel","endsAt":"2026-10-23T22:00:00+09:00"}
+            """)
 
         XCTAssertEqual(request.eventId, 123)
         XCTAssertEqual(request.groupName, "Table 3")
@@ -168,9 +171,10 @@ final class EventGroupSyncRequestTests: XCTestCase {
     }
 
     func testShouldDecodeNullGroupAndEndTime() throws {
-        let request = try decode("""
-        {"eventId":5,"eventTitle":"Meetup","groupName":null,"topic":null,"endsAt":null}
-        """)
+        let request = try decode(
+            """
+            {"eventId":5,"eventTitle":"Meetup","groupName":null,"topic":null,"endsAt":null}
+            """)
 
         XCTAssertNil(request.groupName)
         XCTAssertNil(request.endsAtDate)
@@ -178,9 +182,10 @@ final class EventGroupSyncRequestTests: XCTestCase {
     }
 
     func testShouldWantActivityOnlyWhileGroupIsAssignedAndEventNotEnded() throws {
-        let request = try decode("""
-        {"eventId":1,"eventTitle":"Meetup","groupName":"Table 1","topic":null,"endsAt":"2026-10-23T22:00:00+09:00"}
-        """)
+        let request = try decode(
+            """
+            {"eventId":1,"eventTitle":"Meetup","groupName":"Table 1","topic":null,"endsAt":"2026-10-23T22:00:00+09:00"}
+            """)
         let endsAt = try XCTUnwrap(request.endsAtDate)
 
         XCTAssertTrue(request.wantsActivity(now: endsAt.addingTimeInterval(-1)))

@@ -8,6 +8,8 @@ struct EventGroupAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var groupName: String?
         var topic: String?
+        /// Set before the meetup, while the activity counts down to its start.
+        var countdown: EventCountdown?
     }
 
     var eventId: Int
